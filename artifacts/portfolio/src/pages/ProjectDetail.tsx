@@ -24,13 +24,6 @@ export default function ProjectDetail() {
   return (
     <main className="min-h-screen bg-black pb-14">
       <div className="px-6 pt-8 pb-8">
-        <Link
-          href="/"
-          className="text-xs tracking-widest text-white uppercase hover:text-white/60 transition-colors"
-        >
-          ← Back
-        </Link>
-
         {project && (
           <div className="mt-8 max-w-md">
             <div className="flex items-baseline gap-3 mb-3">
