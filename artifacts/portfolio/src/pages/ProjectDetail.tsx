@@ -1,19 +1,19 @@
 import { useParams, Link } from "wouter";
 
-// Photos live in public/[slug]/ and are served at /[slug]/filename.jpg
-// Using query: '?url' tells Vite we want the URL string, not a module import.
+// Photos live in public/photos/[slug]/ and are served at /photos/[slug]/filename.jpg
 const allPhotos = import.meta.glob(
-  "/public/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+  "/public/photos/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
   { eager: true, query: "?url", import: "default" }
 ) as Record<string, string>;
 
 function getPhotosForSlug(slug: string): string[] {
-  // Keys look like "/public/20260311_lany/photo.jpg".
-  // Public files are served at the root, so the URL is "/20260311_lany/photo.jpg".
+  // key: "/public/photos/20260311_lany/photo.jpg"
+  // URL: "/photos/20260311_lany/photo.jpg" (strip "/public")
   return Object.keys(allPhotos)
     .filter((path) => {
       const parts = path.split("/").filter(Boolean);
-      return parts.length === 3 && parts[1] === slug;
+      // parts: ["public", "photos", slug, filename]
+      return parts.length === 4 && parts[2] === slug;
     })
     .map((path) => path.replace("/public", ""))
     .sort();
@@ -38,7 +38,7 @@ export default function ProjectDetail() {
         <div className="flex items-center justify-center py-32 px-6">
           <p className="text-white/20 text-xs tracking-widest uppercase text-center">
             Add photos to{" "}
-            <code className="text-white/40">public/{slug}/</code>
+            <code className="text-white/40">public/photos/{slug}/</code>
           </p>
         </div>
       ) : (
