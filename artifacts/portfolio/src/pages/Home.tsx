@@ -3,12 +3,12 @@ import { projects } from "../data/projects";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black pb-20">
+    <main className="min-h-screen bg-black pb-20 max-w-sm mx-auto">
       <div className="px-6 pt-16 pb-2">
         <h1 className="text-sm tracking-widest text-white uppercase mb-8">
           EKA UNZHA
         </h1>
-        <div className="space-y-4 text-white/50 text-xs leading-relaxed max-w-xs">
+        <div className="space-y-4 text-white text-xs leading-relaxed max-w-xs">
           <p>I build visual narratives rooted in photojournalism.</p>
           <p>
             I see beauty in the way people experience reality through themselves
@@ -16,7 +16,7 @@ export default function Home() {
             a moment that a casual viewer might miss.
           </p>
           <p>Observing the unseen.</p>
-          <p className="text-white/25 italic">— Ekaterina Unzhakova</p>
+          <p>— Ekaterina Unzhakova</p>
         </div>
       </div>
 
@@ -29,13 +29,13 @@ export default function Home() {
               <p className="text-white text-xs tracking-widest mb-1">
                 {p.number}
               </p>
-              <h2 className="text-white text-sm tracking-widest uppercase leading-tight mb-4">
+              <h2 className="text-white text-sm tracking-widest uppercase leading-tight mb-3">
                 {p.title}
               </h2>
-              <p className="text-white/40 text-xs leading-relaxed mb-2">
+              <p className="text-white text-[10px] leading-relaxed mb-2">
                 {p.description}
               </p>
-              <p className="text-white/25 text-xs tracking-widest uppercase">
+              <p className="text-white text-[10px] tracking-widest uppercase">
                 {p.meta}
               </p>
             </div>

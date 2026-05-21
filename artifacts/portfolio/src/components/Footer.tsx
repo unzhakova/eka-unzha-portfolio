@@ -8,10 +8,10 @@ export default function Footer() {
           Eka Unzha
         </Link>
         <nav className="flex items-center gap-8">
-          <Link href="/about" className="text-sm tracking-widest text-white/70 uppercase hover:text-white transition-colors">
+          <Link href="/about" className="text-sm tracking-widest text-white uppercase hover:text-white/60 transition-colors">
             About
           </Link>
-          <Link href="/contact" className="text-sm tracking-widest text-white/70 uppercase hover:text-white transition-colors">
+          <Link href="/contact" className="text-sm tracking-widest text-white uppercase hover:text-white/60 transition-colors">
             Contact
           </Link>
         </nav>
