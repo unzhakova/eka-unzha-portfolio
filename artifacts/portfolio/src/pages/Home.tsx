@@ -49,8 +49,11 @@ export default function Home() {
           const triangleImg = (
             <Link
               href={`/projects/${p.slug}`}
-              className="w-[56%] flex-shrink-0 hover:opacity-60 transition-opacity"
-              style={p.triangleOffset ? { transform: `translateX(${p.triangleOffset})` } : undefined}
+              className="flex-shrink-0 hover:opacity-60 transition-opacity"
+              style={{
+                width: p.triangleSize ?? "56%",
+                ...(p.triangleOffset ? { transform: `translateX(${p.triangleOffset})` } : {}),
+              }}
             >
               <img
                 src={p.triangle}

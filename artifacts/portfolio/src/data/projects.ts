@@ -7,6 +7,7 @@ export interface Project {
   triangle: string;
   triangleRight?: boolean;
   triangleOffset?: string;
+  triangleSize?: string;
 }
 
 export const projects: Project[] = [
@@ -20,6 +21,7 @@ export const projects: Project[] = [
     triangle: "/photos/lany_show.png",
     triangleRight: true,
     triangleOffset: "22%",
+    triangleSize: "56%",
   },
   {
     number: "02/",
@@ -30,6 +32,7 @@ export const projects: Project[] = [
     slug: "20171230_thevoice",
     triangle: "/photos/the_voice.png",
     triangleOffset: "-18%",
+    triangleSize: "56%",
   },
   {
     number: "03/",
@@ -41,6 +44,7 @@ export const projects: Project[] = [
     triangle: "/photos/fashion_week.png",
     triangleRight: true,
     triangleOffset: "16%",
+    triangleSize: "56%",
   },
   {
     number: "04/",
@@ -52,5 +56,6 @@ export const projects: Project[] = [
     triangle: "/photos/art_jam.png",
     triangleRight: true,
     triangleOffset: "19%",
+    triangleSize: "56%",
   },
 ];
