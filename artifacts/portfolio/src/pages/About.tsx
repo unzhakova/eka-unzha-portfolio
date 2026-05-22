@@ -40,12 +40,12 @@ function PhotoSection({
 }) {
   return (
     <div className="mt-14">
-      <p className="text-[20px] md:text-[30px] tracking-widest text-white uppercase mb-8 px-0">
+      <p className="!text-[20px] md:!text-[36px] tracking-widest text-white uppercase mb-8 px-0">
         {title}
       </p>
       {images.length === 0 ? (
         <div className="flex items-center justify-center py-32">
-          <p className="text-white/20 text-xs tracking-widest uppercase text-center">
+          <p className="text-white/20 tracking-widest uppercase text-center">
             Add photos to{" "}
             <code className="text-white/40">public/photos/{folder}/</code>
           </p>
@@ -70,15 +70,16 @@ export default function About() {
         <p className="!text-[20px] md:!text-[36px] tracking-widest text-white uppercase mb-8">About</p>
         <div className="space-y-4 text-white text-xs leading-relaxed">
           <p>
-            All photographs taken personally, without a team. Credits include
-            Mercedes-Benz Fashion Week Moscow (10 seasons, 2013–2017), The Voice
-            Russia (2 seasons, 2016–2017), LANY (São Paulo, 2026), and Art Jam
-            (Bangkok, 2025).
+            Photos published by The Cardigans, Jungle, and THE HEALTH.
+            2 seasons of The Voice (backstage).
+            2 exhibitions.
           </p>
           <p>
-            Over 12 years of documentary and fashion photography. Collaborators
-            include Ekaterina Unzhakova and the artists, performers, and subjects
-            who allowed an honest lens into their world.
+            10 years of concert and backstage photography.
+            3 years as the official photographer for the band Tesla Boy.
+          </p>
+          <p>
+            Worked with New Balance, Park Live Festival, Yasmine Hamdan, Dima Bilan, Lena Temnikova, IOWA, Ivan Dorn, Afisha Picnic, Bosco Fresh Festival, and Alexey Yagudin.
           </p>
         </div>
       </div>

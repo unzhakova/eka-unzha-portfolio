@@ -95,7 +95,7 @@ p {
 
 /* Masonry grid */
 .masonry-grid {
-  columns: 7;
+  columns: 6;
   column-gap: 3px;
 }
 
