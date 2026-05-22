@@ -2,7 +2,7 @@ export default function Contact() {
   return (
     <main className="min-h-screen bg-black pb-14 px-6 pt-16 max-w-2xl mx-auto">
       <div className="max-w-xl">
-        <p className="text-[20px] md:text-[30px] tracking-widest text-white uppercase mb-8">Contact</p>
+        <p className="!text-[20px] md:!text-[36px] tracking-widest text-white uppercase mb-8">Contact</p>
         <p className="text-white/80 text-sm leading-relaxed">
           Based in São Paulo, Brazil.<br />
           Available for concerts, racing events, TV shows, fashion events, and backstage photography.
