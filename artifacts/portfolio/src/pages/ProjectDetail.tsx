@@ -27,10 +27,10 @@ export default function ProjectDetail() {
         {project && (
           <div className="mt-8 max-w-md">
             <div className="flex items-baseline gap-3 mb-3">
-              <span className="text-white text-xs tracking-widest">
+              <span className="text-white text-[20px] md:text-[30px] tracking-widest">
                 {project.number}
               </span>
-              <h1 className="text-sm tracking-widest text-white uppercase">
+              <h1 className="text-[20px] md:text-[30px] tracking-widest text-white uppercase">
                 {project.title}
               </h1>
             </div>

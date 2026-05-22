@@ -40,7 +40,7 @@ function PhotoSection({
 }) {
   return (
     <div className="mt-14">
-      <p className="text-xs tracking-widest text-white/40 uppercase mb-8 px-0">
+      <p className="text-[20px] md:text-[30px] tracking-widest text-white uppercase mb-8 px-0">
         {title}
       </p>
       {images.length === 0 ? (
@@ -67,7 +67,7 @@ export default function About() {
   return (
     <main className="min-h-screen bg-black pb-14 px-6 pt-16 max-w-2xl mx-auto">
       <div className="max-w-xl">
-        <p className="text-xs tracking-widest text-white/40 uppercase mb-8">About</p>
+        <p className="text-[20px] md:text-[30px] tracking-widest text-white uppercase mb-8">About</p>
         <div className="space-y-4 text-white text-xs leading-relaxed max-w-xs">
           <p>
             All photographs taken personally, without a team. Credits include
