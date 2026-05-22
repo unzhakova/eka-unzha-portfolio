@@ -42,7 +42,7 @@
   }
 
   html, body {
-    background-color: #090909;
+    background-color: #000000;
     color: hsl(var(--foreground));
     font-family: var(--app-font-sans);
     -webkit-font-smoothing: antialiased;
