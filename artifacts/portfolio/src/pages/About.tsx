@@ -1,3 +1,7 @@
+import { useState } from "react";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
+
 const pubPhotos = import.meta.glob(
   "/public/photos/publications/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
   { eager: true, query: "?url", import: "default" }
@@ -38,6 +42,9 @@ function PhotoSection({
   images: string[];
   folder: string;
 }) {
+  const [lightboxIndex, setLightboxIndex] = useState(-1);
+  const slides = images.map((src) => ({ src }));
+
   return (
     <div className="mt-14">
       <p className="!text-[20px] md:!text-[36px] tracking-widest text-white uppercase mb-8 px-0">
@@ -53,12 +60,24 @@ function PhotoSection({
       ) : (
         <div className="masonry-grid px-2">
           {images.map((src, i) => (
-            <div key={i} className="masonry-item">
+            <div
+              key={i}
+              className="masonry-item cursor-pointer"
+              onClick={() => setLightboxIndex(i)}
+            >
               <img src={src} alt="" className="w-full block" loading="lazy" />
             </div>
           ))}
         </div>
       )}
+
+      <Lightbox
+        open={lightboxIndex >= 0}
+        index={lightboxIndex}
+        close={() => setLightboxIndex(-1)}
+        slides={slides}
+        styles={{ container: { backgroundColor: "rgba(0,0,0,0.95)" } }}
+      />
     </div>
   );
 }

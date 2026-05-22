@@ -1,5 +1,8 @@
-import { useParams, Link } from "wouter";
+import { useState } from "react";
+import { useParams } from "wouter";
 import { projects } from "../data/projects";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 
 const allPhotos = import.meta.glob(
   "/public/photos/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
@@ -20,6 +23,10 @@ export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
   const photos = getPhotosForSlug(slug ?? "");
   const project = projects.find((p) => p.slug === slug);
+
+  const [lightboxIndex, setLightboxIndex] = useState(-1);
+
+  const slides = photos.map((src) => ({ src }));
 
   return (
     <main className="min-h-screen bg-black pb-14 max-w-2xl mx-auto">
@@ -54,12 +61,24 @@ export default function ProjectDetail() {
       ) : (
         <div className="masonry-grid-3 px-2">
           {photos.map((src, i) => (
-            <div key={i} className="masonry-item">
+            <div
+              key={i}
+              className="masonry-item cursor-pointer"
+              onClick={() => setLightboxIndex(i)}
+            >
               <img src={src} alt="" className="w-full block" loading="lazy" />
             </div>
           ))}
         </div>
       )}
+
+      <Lightbox
+        open={lightboxIndex >= 0}
+        index={lightboxIndex}
+        close={() => setLightboxIndex(-1)}
+        slides={slides}
+        styles={{ container: { backgroundColor: "rgba(0,0,0,0.95)" } }}
+      />
     </main>
   );
 }
