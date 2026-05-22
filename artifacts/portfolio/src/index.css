@@ -74,6 +74,7 @@ p {
   display: block;
   width: calc(100% + var(--t-bleed, 0px));
   height: auto;
+  max-width: none;
 }
 
 .triangle-cell.triangle-left img {
@@ -86,6 +87,7 @@ p {
   }
   .triangle-cell img {
     width: calc(100% + var(--t-bleed-md, var(--t-bleed, 0px)));
+    height: auto;
     max-width: none;
   }
   .triangle-cell.triangle-left img {
