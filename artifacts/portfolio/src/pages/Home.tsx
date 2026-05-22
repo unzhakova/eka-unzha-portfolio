@@ -4,7 +4,7 @@ import { projects } from "../data/projects";
 export default function Home() {
   return (
     <main className="min-h-screen bg-black pb-20 max-w-2xl mx-auto">
-      <div className="px-6 pt-16 pb-2">
+      <div className="px-6 pt-16 pb-16">
         <h1 className="text-sm tracking-widest text-white uppercase mb-8">
           EKA UNZHA
         </h1>
