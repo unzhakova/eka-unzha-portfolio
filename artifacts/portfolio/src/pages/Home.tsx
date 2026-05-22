@@ -26,16 +26,16 @@ export default function Home() {
 
           const textBlock = (
             <div className="flex-1 flex flex-col justify-center px-5 py-2">
-              <p className="text-white text-xs tracking-widest mb-1">
+              <p className="text-white text-[20px] md:text-[30px] tracking-widest leading-tight mb-0">
                 {p.number}
               </p>
-              <h2 className="text-white text-[30px] tracking-widest uppercase leading-tight mb-3">
+              <h2 className="text-white text-[20px] md:text-[30px] tracking-widest uppercase leading-tight mb-3">
                 {p.title}
               </h2>
-              <p className="text-white text-[9px] leading-relaxed mb-2">
+              <p className="text-white text-[6px] md:text-[9px] leading-relaxed mb-2">
                 {p.description}
               </p>
-              <p className="text-white text-[9px] tracking-widest uppercase">
+              <p className="text-white text-[6px] md:text-[9px] tracking-widest uppercase">
                 {p.meta}
               </p>
             </div>
