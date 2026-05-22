@@ -3,12 +3,12 @@ import { projects } from "../data/projects";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black pb-60 max-w-2xl mx-auto">
-      <div className="px-6 pt-16 pb-16">
+    <main className="min-h-screen bg-black pb-20 mb-20 max-w-2xl mx-auto">
+      <div className="px-6 pt-16 pb-16 mb-20">
         <h1 className="text-sm tracking-widest text-white uppercase mb-8">
           EKA UNZHA
         </h1>
-        <div className="space-y-4 text-white text-xs leading-relaxed max-w-xs">
+        <div className="space-y-4 text-white leading-relaxed max-w-xs">
           <p>I build visual narratives rooted in photojournalism.</p>
           <p>
             I see beauty in the way people experience reality through themselves
@@ -30,17 +30,17 @@ export default function Home() {
                 href={`/projects/${p.slug}`}
                 className="hover:opacity-60 transition-opacity"
               >
-                <p className="text-white text-[20px] md:text-[30px] tracking-widest leading-tight mb-0">
+                <p className="text-white !text-[20px] md:!text-[36px] tracking-widest leading-tight mb-0">
                   {p.number}
                 </p>
-                <h2 className="text-white text-[20px] md:text-[30px] tracking-widest uppercase leading-tight mb-3">
+                <h2 className="text-white text-[20px] md:text-[36px] tracking-widest uppercase leading-tight mb-3">
                   {p.title}
                 </h2>
               </Link>
-              <p className="text-white text-[6px] md:text-[9px] leading-relaxed mb-2">
+              <p className="text-white text-[9px] md:text-[14px] leading-relaxed mb-2">
                 {p.description}
               </p>
-              <p className="text-white text-[6px] md:text-[9px] tracking-widest uppercase">
+              <p className="project text-white text-[9px] md:text-[14px] tracking-widest uppercase">
                 {p.meta}
               </p>
             </div>

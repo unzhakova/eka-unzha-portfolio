@@ -50,6 +50,19 @@
   }
 }
 
+p {
+  font-size: 12px;
+  color: white;
+  font-weight: 300;
+  font-family: 'Manrope', sans-serif;
+}
+
+@media (min-width: 768px) {
+  p {
+    font-size: 14px;
+  }
+}
+
 /* Masonry grid for project detail pages */
 .masonry-grid {
   columns: 5 140px;
