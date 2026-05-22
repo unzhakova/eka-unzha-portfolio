@@ -4,17 +4,17 @@ const pubPhotos = import.meta.glob(
 ) as Record<string, string>;
 
 const concertBackstagePhotos = import.meta.glob(
-  "/public/photos/about_concert_backstage/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+  "/public/photos/about_concerts_backstage/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
   { eager: true, query: "?url", import: "default" }
 ) as Record<string, string>;
 
 const concertOnstagePhotos = import.meta.glob(
-  "/public/photos/about_concert_onstage/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+  "/public/photos/about_concerts/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
   { eager: true, query: "?url", import: "default" }
 ) as Record<string, string>;
 
 const voiceBackstagePhotos = import.meta.glob(
-  "/public/photos/about_thevoice_backstage/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+  "/public/photos/about_voice_backstage/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
   { eager: true, query: "?url", import: "default" }
 ) as Record<string, string>;
 
@@ -91,17 +91,17 @@ export default function About() {
       <PhotoSection
         title="Concert Backstage"
         images={concertBackstageImages}
-        folder="about_concert_backstage"
+        folder="about_concerts_backstage"
       />
       <PhotoSection
         title="Concert Onstage"
         images={concertOnstageImages}
-        folder="about_concert_onstage"
+        folder="about_concerts"
       />
       <PhotoSection
         title="The Voice Backstage"
         images={voiceBackstageImages}
-        folder="about_thevoice_backstage"
+        folder="about_voice_backstage"
       />
     </main>
   );
