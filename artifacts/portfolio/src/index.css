@@ -52,7 +52,7 @@
 
 /* Masonry grid for project detail pages */
 .masonry-grid {
-  columns: 3 240px;
+  columns: 5 140px;
   column-gap: 3px;
 }
 
