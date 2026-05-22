@@ -3,9 +3,9 @@ import { projects } from "../data/projects";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black pb-20 mb-20 max-w-2xl mx-auto">
+    <main className="min-h-screen bg-black pb-20 mb-20 max-w-2xl mx-auto !overflow-hidden">
       <div className="px-6 pt-16 pb-16 mb-20">
-        <h1 className="text-[20px] md:text-[30px] tracking-widest text-white uppercase mb-8">
+        <h1 className="!text-[20px] md:!text-[36px] tracking-widest text-white uppercase mb-8">
           EKA UNZHA
         </h1>
         <div className="space-y-4 text-white leading-relaxed max-w-xs">
