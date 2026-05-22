@@ -58,14 +58,14 @@ export const projects: Project[] = [
     number: "04/",
     title: "ART JAM",
     description:
-      "Collapse of boundaries between creator and observer. Extreme intimacy and shifted sensory perception within a chaotic, collective creative process.",
+      "Extreme intimacy and shifted sensory perception within a collective creative process.",
     meta: "Bangkok, Thailand | 2025",
     slug: "20250406_lukso",
     triangle: "/photos/art_jam.png",
     triangleRight: true,
-    triangleSize: "55%",
+    triangleSize: "65%",
     triangleSizeMd: "65%",
-    triangleBleed: "40px",
+    triangleBleed: "80px",
     triangleBleedMd: "40px",
   },
 ];

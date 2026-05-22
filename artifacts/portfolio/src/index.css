@@ -68,6 +68,7 @@ p {
   flex-shrink: 0;
   overflow: visible;
   width: var(--t-size, 55%);
+  transform: translateX(-8px); 
 }
 
 .triangle-cell img {
