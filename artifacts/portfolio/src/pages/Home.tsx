@@ -29,13 +29,13 @@ export default function Home() {
               <p className="text-white text-xs tracking-widest mb-1">
                 {p.number}
               </p>
-              <h2 className="text-white text-sm tracking-widest uppercase leading-tight mb-3">
+              <h2 className="text-white text-[30px] tracking-widest uppercase leading-tight mb-3">
                 {p.title}
               </h2>
-              <p className="text-white text-[10px] leading-relaxed mb-2">
+              <p className="text-white text-[9px] leading-relaxed mb-2">
                 {p.description}
               </p>
-              <p className="text-white text-[10px] tracking-widest uppercase">
+              <p className="text-white text-[9px] tracking-widest uppercase">
                 {p.meta}
               </p>
             </div>
