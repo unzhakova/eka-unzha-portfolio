@@ -5,7 +5,7 @@ export default function Footer() {
 
   return (
     <footer className="fixed bottom-0 left-0 right-0 z-50 h-14 bg-black border-t border-white/10 flex items-center px-6">
-      <div className="w-full flex items-center justify-between">
+      <div className="max-w-2xl mx-auto w-full flex items-center justify-between">
         {onProject ? (
           <Link
             href="/"
