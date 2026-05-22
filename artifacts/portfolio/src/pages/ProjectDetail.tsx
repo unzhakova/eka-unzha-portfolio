@@ -78,6 +78,7 @@ export default function ProjectDetail() {
         close={() => setLightboxIndex(-1)}
         slides={slides}
         styles={{ container: { backgroundColor: "rgba(0,0,0,0.95)" } }}
+        controller={{ closeOnBackdropClick: true, closeOnPullDown: true }}
       />
     </main>
   );
