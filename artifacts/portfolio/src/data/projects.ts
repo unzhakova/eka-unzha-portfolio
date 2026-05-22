@@ -6,8 +6,10 @@ export interface Project {
   slug: string;
   triangle: string;
   triangleRight?: boolean;
-  triangleOffset?: string;
   triangleSize?: string;
+  triangleSizeMd?: string;
+  triangleBleed?: string;
+  triangleBleedMd?: string;
 }
 
 export const projects: Project[] = [
@@ -20,8 +22,10 @@ export const projects: Project[] = [
     slug: "20260311_lany",
     triangle: "/photos/lany_show.png",
     triangleRight: true,
-    triangleOffset: "22%",
-    triangleSize: "56%",
+    triangleSize: "58%",
+    triangleSizeMd: "58%",
+    triangleBleed: "60px",
+    triangleBleedMd: "80px",
   },
   {
     number: "02/",
@@ -31,8 +35,10 @@ export const projects: Project[] = [
     meta: "2 seasons | 2016–2017",
     slug: "20171230_thevoice",
     triangle: "/photos/the_voice.png",
-    triangleOffset: "-18%",
-    triangleSize: "56%",
+    triangleSize: "58%",
+    triangleSizeMd: "58%",
+    triangleBleed: "55px",
+    triangleBleedMd: "75px",
   },
   {
     number: "03/",
@@ -43,8 +49,10 @@ export const projects: Project[] = [
     slug: "20170312_MBFW",
     triangle: "/photos/fashion_week.png",
     triangleRight: true,
-    triangleOffset: "16%",
-    triangleSize: "56%",
+    triangleSize: "58%",
+    triangleSizeMd: "58%",
+    triangleBleed: "55px",
+    triangleBleedMd: "75px",
   },
   {
     number: "04/",
@@ -55,7 +63,9 @@ export const projects: Project[] = [
     slug: "20250406_lukso",
     triangle: "/photos/art_jam.png",
     triangleRight: true,
-    triangleOffset: "19%",
-    triangleSize: "56%",
+    triangleSize: "58%",
+    triangleSizeMd: "58%",
+    triangleBleed: "60px",
+    triangleBleedMd: "80px",
   },
 ];

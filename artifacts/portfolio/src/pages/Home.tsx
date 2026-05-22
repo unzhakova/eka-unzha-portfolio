@@ -49,22 +49,23 @@ export default function Home() {
           const triangleImg = (
             <Link
               href={`/projects/${p.slug}`}
-              className="flex-shrink-0 hover:opacity-60 transition-opacity"
+              className={`triangle-cell${!triangleRight ? " triangle-left" : ""} hover:opacity-60 transition-opacity`}
               style={{
-                width: p.triangleSize ?? "56%",
-                ...(p.triangleOffset ? { transform: `translateX(${p.triangleOffset})` } : {}),
-              }}
+                "--t-size": p.triangleSize ?? "55%",
+                "--t-size-md": p.triangleSizeMd ?? p.triangleSize ?? "55%",
+                "--t-bleed": p.triangleBleed ?? "0px",
+                "--t-bleed-md": p.triangleBleedMd ?? p.triangleBleed ?? "0px",
+              } as React.CSSProperties}
             >
               <img
                 src={p.triangle}
                 alt={p.title}
-                className="w-full h-full object-contain"
               />
             </Link>
           );
 
           return (
-            <li key={p.slug} className="flex items-stretch">
+            <li key={p.slug} className="flex items-center">
               {triangleRight ? (
                 <>
                   {textBlock}

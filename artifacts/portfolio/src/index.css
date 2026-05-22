@@ -63,6 +63,35 @@ p {
   }
 }
 
+/* Triangle cells on home page */
+.triangle-cell {
+  flex-shrink: 0;
+  overflow: visible;
+  width: var(--t-size, 55%);
+}
+
+.triangle-cell img {
+  display: block;
+  width: calc(100% + var(--t-bleed, 0px));
+  height: auto;
+}
+
+.triangle-cell.triangle-left img {
+  margin-left: calc(-1 * var(--t-bleed, 0px));
+}
+
+@media (min-width: 768px) {
+  .triangle-cell {
+    width: var(--t-size-md, var(--t-size, 55%));
+  }
+  .triangle-cell img {
+    width: calc(100% + var(--t-bleed-md, var(--t-bleed, 0px)));
+  }
+  .triangle-cell.triangle-left img {
+    margin-left: calc(-1 * var(--t-bleed-md, var(--t-bleed, 0px)));
+  }
+}
+
 /* Masonry grid */
 .masonry-grid {
   columns: 5 140px;
