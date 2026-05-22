@@ -22,9 +22,9 @@ export const projects: Project[] = [
     slug: "20260311_lany",
     triangle: "/photos/lany_show.png",
     triangleRight: true,
-    triangleSize: "58%",
+    triangleSize: "65%",
     triangleSizeMd: "58%",
-    triangleBleed: "60px",
+    triangleBleed: "80px",
     triangleBleedMd: "80px",
   },
   {
