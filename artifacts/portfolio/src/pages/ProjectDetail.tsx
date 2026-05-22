@@ -22,7 +22,7 @@ export default function ProjectDetail() {
   const project = projects.find((p) => p.slug === slug);
 
   return (
-    <main className="min-h-screen bg-black pb-14">
+    <main className="min-h-screen bg-black pb-14 max-w-2xl mx-auto">
       <div className="px-6 pt-8 pb-8">
         {project && (
           <div className="mt-8 max-w-md">

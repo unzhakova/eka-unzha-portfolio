@@ -65,7 +65,7 @@ function PhotoSection({
 
 export default function About() {
   return (
-    <main className="min-h-screen bg-black pb-14 px-6 pt-16">
+    <main className="min-h-screen bg-black pb-14 px-6 pt-16 max-w-2xl mx-auto">
       <div className="max-w-xl">
         <p className="text-xs tracking-widest text-white/40 uppercase mb-8">About</p>
         <div className="space-y-4 text-white text-xs leading-relaxed max-w-xs">
