@@ -52,7 +52,7 @@ export default function ProjectDetail() {
           </p>
         </div>
       ) : (
-        <div className="masonry-grid px-2">
+        <div className="masonry-grid-3 px-2">
           {photos.map((src, i) => (
             <div key={i} className="masonry-item">
               <img src={src} alt="" className="w-full block" loading="lazy" />
