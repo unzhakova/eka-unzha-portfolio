@@ -5,6 +5,7 @@ export interface Project {
   meta: string;
   slug: string;
   triangle: string;
+  triangleRight?: boolean;
 }
 
 export const projects: Project[] = [
@@ -16,6 +17,7 @@ export const projects: Project[] = [
     meta: "Sao Paulo, Brazil | 2026",
     slug: "20260311_lany",
     triangle: "/photos/lany_show.png",
+    triangleRight: true,
   },
   {
     number: "02/",
@@ -34,6 +36,7 @@ export const projects: Project[] = [
     meta: "10 seasons | 2013–2017",
     slug: "20170312_MBFW",
     triangle: "/photos/fashion_week.png",
+    triangleRight: true,
   },
   {
     number: "04/",
@@ -43,5 +46,6 @@ export const projects: Project[] = [
     meta: "Bangkok, Thailand | 2025",
     slug: "20250406_lukso",
     triangle: "/photos/art_jam.png",
+    triangleRight: true,
   },
 ];

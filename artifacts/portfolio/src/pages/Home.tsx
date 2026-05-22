@@ -22,7 +22,7 @@ export default function Home() {
 
       <ul>
         {projects.map((p, i) => {
-          const triangleRight = i % 2 === 0;
+          const triangleRight = p.triangleRight ?? false;
 
           const textBlock = (
             <div className="flex-1 flex flex-col justify-center px-5 py-2">
