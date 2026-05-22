@@ -17,7 +17,7 @@ export const projects: Project[] = [
     number: "01/",
     title: "LANY SHOW",
     description:
-      "A documentary sequence on the collective hunger for connection, where the spiritual intensity meets the raw truth of sweat and flesh.",
+      "Spiritual intensity meets the raw truth of sweat and flesh.",
     meta: "Sao Paulo, Brazil | 2026",
     slug: "20260311_lany",
     triangle: "/photos/lany_show.png",
@@ -31,7 +31,7 @@ export const projects: Project[] = [
     number: "02/",
     title: "THE VOICE",
     description:
-      "Observing the unseen stakes and human vulnerability behind the television gloss. A documentary sequence on how people process extreme pressure in the shadows of an industrial set.",
+      "How people process extreme pressure in the shadows of an industrial set.",
     meta: "2 seasons | 2016–2017",
     slug: "20171230_thevoice",
     triangle: "/photos/the_voice.png",
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     number: "03/",
     title: "FASHION WEEK",
     description:
-      "The absolute contrast between a 15-minute glossy illusion and the brutal mechanics required to build it. Observing the unseen exhaustion and chaos of the fashion industry.",
+      "Contrast between a 15-minute glossy illusion and the brutal mechanics required to build it.",
     meta: "10 seasons | 2013–2017",
     slug: "20170312_MBFW",
     triangle: "/photos/fashion_week.png",

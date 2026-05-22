@@ -40,7 +40,7 @@ export default function Home() {
               <p className="text-white text-[9px] md:text-[14px] leading-relaxed mb-2">
                 {p.description}
               </p>
-              <p className="project text-white text-[9px] md:text-[14px] tracking-widest uppercase">
+              <p className="project text-white !text-[9px] md:!text-[12px] tracking-widest uppercase opacity-80">
                 {p.meta}
               </p>
             </div>
