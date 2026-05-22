@@ -63,9 +63,14 @@ p {
   }
 }
 
-/* Masonry grid for project detail pages */
+/* Masonry grid */
 .masonry-grid {
   columns: 5 140px;
+  column-gap: 3px;
+}
+
+.masonry-grid-3 {
+  column-count: 3;
   column-gap: 3px;
 }
 
