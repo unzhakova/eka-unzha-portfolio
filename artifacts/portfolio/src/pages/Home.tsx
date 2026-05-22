@@ -26,12 +26,17 @@ export default function Home() {
 
           const textBlock = (
             <div className="flex-1 flex flex-col justify-center px-5 py-2">
-              <p className="text-white text-[20px] md:text-[30px] tracking-widest leading-tight mb-0">
-                {p.number}
-              </p>
-              <h2 className="text-white text-[20px] md:text-[30px] tracking-widest uppercase leading-tight mb-3">
-                {p.title}
-              </h2>
+              <Link
+                href={`/projects/${p.slug}`}
+                className="hover:opacity-60 transition-opacity"
+              >
+                <p className="text-white text-[20px] md:text-[30px] tracking-widest leading-tight mb-0">
+                  {p.number}
+                </p>
+                <h2 className="text-white text-[20px] md:text-[30px] tracking-widest uppercase leading-tight mb-3">
+                  {p.title}
+                </h2>
+              </Link>
               <p className="text-white text-[6px] md:text-[9px] leading-relaxed mb-2">
                 {p.description}
               </p>
@@ -42,31 +47,31 @@ export default function Home() {
           );
 
           const triangleImg = (
-            <img
-              src={p.triangle}
-              alt={p.title}
-              className="w-[62%] object-contain self-stretch"
-            />
+            <Link
+              href={`/projects/${p.slug}`}
+              className="w-[62%] hover:opacity-60 transition-opacity"
+            >
+              <img
+                src={p.triangle}
+                alt={p.title}
+                className="w-full h-full object-contain"
+              />
+            </Link>
           );
 
           return (
-            <li key={p.slug}>
-              <Link
-                href={`/projects/${p.slug}`}
-                className="group flex items-stretch"
-              >
-                {triangleRight ? (
-                  <>
-                    {textBlock}
-                    {triangleImg}
-                  </>
-                ) : (
-                  <>
-                    {triangleImg}
-                    {textBlock}
-                  </>
-                )}
-              </Link>
+            <li key={p.slug} className="flex items-stretch">
+              {triangleRight ? (
+                <>
+                  {textBlock}
+                  {triangleImg}
+                </>
+              ) : (
+                <>
+                  {triangleImg}
+                  {textBlock}
+                </>
+              )}
             </li>
           );
         })}
