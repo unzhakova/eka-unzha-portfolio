@@ -86,6 +86,7 @@ p {
   }
   .triangle-cell img {
     width: calc(100% + var(--t-bleed-md, var(--t-bleed, 0px)));
+    max-width: none;
   }
   .triangle-cell.triangle-left img {
     margin-left: calc(-1 * var(--t-bleed-md, var(--t-bleed, 0px)));
