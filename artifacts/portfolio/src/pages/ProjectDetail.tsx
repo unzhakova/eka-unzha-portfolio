@@ -79,6 +79,7 @@ export default function ProjectDetail() {
         slides={slides}
         styles={{ container: { backgroundColor: "rgba(0,0,0,0.95)" } }}
         controller={{ closeOnBackdropClick: true, closeOnPullDown: true }}
+        render={{ buttonPrev: () => null, buttonNext: () => null, buttonClose: () => null }}
       />
     </main>
   );
