@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eka Unzha Avant Mockup</title>
+    <link rel="stylesheet" href="./styles.css?v=20260731-nav-anchor-3" />
+  </head>
+  <body>
+    <main class="stage" aria-label="Avant-garde portfolio mockup">
+      <section class="identity" aria-label="Site identity">
+        <h1>Eka Unzha</h1>
+        <div class="statement">
+          <p>I build visual narratives rooted in photojournalism.</p>
+          <p>I see beauty in the way people experience reality through themselves — through effort, chaos, contradiction, and emotions. The layers of a moment that a casual viewer might miss.</p>
+          <p>Observing the unseen.</p>
+          <p>— Ekaterina Unzhakova</p>
+        </div>
+      </section>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#">FASHION WEEK</a>
+        <a href="#">MUSIC</a>
+        <a href="#">ON SET</a>
+        <a href="#">MOTORSPORT</a>
+      </nav>
+
+      <section class="series series--first" aria-label="Featured series">
+        <h2>The Voice</h2>
+        <!-- Previous trial caption:
+        <p>Spiritual intensity meets the raw truth of sweat and flesh.</p>
+        <p class="series-meta">Sao Paulo, Brazil | 2026</p>
+        -->
+        <p class="series-description">A single show, observed through rehearsal, pressure, and bodies in motion.</p>
+        <p class="series-note">Spiritual intensity meets the raw truth of sweat and flesh.</p>
+      </section>
+
+      <section class="series series--second" aria-label="Second featured series">
+        <h2>The Edge</h2>
+        <!-- Previous trial caption:
+        <p>Silence, distance, and the pressure of light.</p>
+        <p class="series-meta">New York, USA | 2025</p>
+        -->
+        <p class="series-description">A study of peripheral scenes, hard light, and bodies held at a distance.</p>
+        <p class="series-note">Silence, distance, and the pressure of light.</p>
+      </section>
+
+      <p class="folio">Index / selected sequence</p>
+
+      <svg class="drawing" aria-hidden="true">
+        <defs>
+          <linearGradient id="silver" x1="0%" y1="0%" x2="0%" y2="100%" spreadMethod="reflect">
+            <stop offset="0%" stop-color="#6f7478" />
+            <stop offset="18%" stop-color="#c6ccd0" />
+            <stop offset="32%" stop-color="#f4f7f8" />
+            <stop offset="46%" stop-color="#9aa2a7" />
+            <stop offset="62%" stop-color="#d9dee2" />
+            <stop offset="80%" stop-color="#7f878c" />
+            <stop offset="100%" stop-color="#eef2f4" />
+          </linearGradient>
+          <clipPath id="image-cut" clipPathUnits="userSpaceOnUse">
+            <polygon id="image-cut-polygon" />
+          </clipPath>
+          <clipPath id="second-image-cut" clipPathUnits="userSpaceOnUse">
+            <polygon id="second-image-cut-polygon" />
+          </clipPath>
+        </defs>
+
+        <image
+          id="cut-image"
+          href="./assets/photo.jpg"
+          preserveAspectRatio="xMidYMid slice"
+          clip-path="url(#image-cut)"
+          class="cut-image"
+        />
+        <image
+          id="second-cut-image"
+          href="./assets/photo-second.jpg"
+          preserveAspectRatio="xMidYMid slice"
+          clip-path="url(#second-image-cut)"
+          class="cut-image"
+        />
+
+        <path
+          id="main-line"
+          class="main-line"
+        />
+      </svg>
+    </main>
+    <script src="./drawing.js?v=20260731-nav-anchor-1"></script>
+  </body>
+</html>
