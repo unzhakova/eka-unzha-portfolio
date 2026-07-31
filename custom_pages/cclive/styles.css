@@ -1,0 +1,175 @@
+@import url("https://fonts.tildacdn.com/get/?fonts=167,168,170&format=woff2");
+
+:root {
+  --canvas-width: 1280;
+  --canvas-height: 34178;
+  --footer: #4b9b91;
+  --page-bg: #fff;
+  --main-copy-color: #000;
+  --ui-font: "Circe", Arial, sans-serif;
+  --body-font: "Roboto", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page-bg);
+  color: #000;
+  font-family: var(--ui-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+body {
+  background: var(--page-bg);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+.page-frame {
+  background: var(--page-bg);
+  height: 34178px;
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  width: 1280px;
+}
+
+.page-canvas {
+  height: 34178px;
+  position: relative;
+  width: 1280px;
+}
+
+.cover {
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 720px;
+  left: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 1280px;
+}
+
+.shade {
+  background: rgba(0, 0, 0, 0.38);
+  inset: 0;
+  position: absolute;
+}
+
+.cover h1 {
+  color: #fff;
+  font-family: var(--ui-font);
+  font-size: 104px;
+  font-weight: 500;
+  left: 60px;
+  letter-spacing: 0;
+  line-height: 1.23;
+  margin: 0;
+  position: absolute;
+  text-align: center;
+  top: 243px;
+  width: 1160px;
+  z-index: 1;
+}
+
+.hero-subtitle {
+  color: #fff;
+  font-family: var(--ui-font);
+  font-size: 20px;
+  font-weight: 300;
+  left: 290px;
+  line-height: 1.55;
+  margin: 0;
+  position: absolute;
+  text-align: center;
+  top: 461px;
+  width: 700px;
+  z-index: 1;
+}
+
+.photo {
+  display: block;
+  object-fit: cover;
+  position: absolute;
+}
+
+.intro-copy {
+  color: #fff;
+  font-family: var(--ui-font);
+  font-size: 14px;
+  font-weight: 500;
+  left: 880px;
+  line-height: 23px;
+  position: absolute;
+  text-transform: uppercase;
+  top: 1443px;
+  width: 290px;
+  z-index: 2;
+}
+
+.intro-copy p {
+  margin: 0 0 21px;
+}
+
+.body-copy {
+  color: var(--main-copy-color);
+  font-family: var(--body-font);
+  font-size: 18px;
+  font-weight: 500;
+  left: 363px;
+  line-height: 27.9px;
+  position: absolute;
+  text-align: center;
+  top: 6059px;
+  width: 554px;
+}
+
+.cover--story .shade,
+.cover--closing .shade {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.cover-copy {
+  color: #fff;
+  font-family: var(--body-font);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 31px;
+  margin: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.cover-copy--story {
+  left: 50px;
+  top: 470px;
+  width: 472px;
+}
+
+.cover-copy--closing {
+  font-size: 16px;
+  left: 50px;
+  line-height: 21px;
+  top: 627px;
+  width: 240px;
+}
+
+@media (max-width: 1279px) {
+  .page-frame {
+    height: 2670.15625vw;
+    width: 100vw;
+  }
+
+  .page-canvas {
+    transform: scale(calc(100vw / 1280px));
+    transform-origin: top left;
+  }
+}
