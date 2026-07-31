@@ -1,0 +1,212 @@
+@import url("https://fonts.tildacdn.com/get/?fonts=167,168,170&format=woff2");
+
+:root {
+  --bg: #202020;
+  --text: #f2f2ef;
+  --grid: 1160px;
+  --copy: 960px;
+  --gap: 20px;
+  --section-gap: 60px;
+  --side: clamp(20px, 4.6875vw, 60px);
+  --ui-font: "Circe", Arial, sans-serif;
+  --copy-font: "Lora", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ui-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+body {
+  background: var(--bg);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+main {
+  background: var(--bg);
+}
+
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.hero {
+  align-items: center;
+  background-image: url("assets/bg-00-img-3751.jpg");
+  background-position: 50% 50%;
+  background-size: cover;
+  display: flex;
+  height: 100svh;
+  justify-content: center;
+  min-height: 620px;
+  position: relative;
+  text-align: center;
+}
+
+.hero__shade {
+  background: rgba(0, 0, 0, 0.36);
+  inset: 0;
+  position: absolute;
+}
+
+.hero__content {
+  position: relative;
+  width: min(1160px, calc(100vw - 2 * var(--side)));
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: clamp(58px, 8.125vw, 104px);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.23;
+  margin: 0;
+}
+
+.hero p {
+  font-size: clamp(16px, 1.5625vw, 20px);
+  font-weight: 300;
+  line-height: 1.55;
+  margin: 10px 0 0;
+}
+
+.photo-row,
+.photo-wide,
+.story-copy {
+  margin: var(--section-gap) auto;
+  width: min(var(--grid), calc(100vw - 2 * var(--side)));
+}
+
+.hero + .photo-row {
+  margin-top: 30px;
+}
+
+.photo-row {
+  display: grid;
+  gap: var(--gap);
+}
+
+.photo-row--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.photo-row--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.photo-row--portrait img,
+.photo-row--portrait-large img {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+}
+
+.photo-row--three:not(.photo-row--portrait) img,
+.photo-wide img {
+  aspect-ratio: 3 / 2;
+  width: 100%;
+}
+
+.photo-full {
+  margin: var(--section-gap) 0;
+}
+
+.photo-full img {
+  aspect-ratio: 3 / 2;
+  width: 100vw;
+}
+
+.cover-screen {
+  background-position: 50% 50%;
+  background-size: cover;
+  height: min(720px, 70svh);
+  margin: 30px 0;
+  min-height: 520px;
+  width: 100vw;
+}
+
+.cover-screen--first {
+  background-image: url("assets/bg-01-img-2272.jpg");
+}
+
+.cover-screen--second {
+  background-image: url("assets/bg-02-img-2445.jpg");
+}
+
+.cover-screen--third {
+  background-image: url("assets/bg-03-img-4098.jpg");
+}
+
+.story-copy {
+  max-width: var(--copy);
+  padding: 30px 0;
+}
+
+.story-copy p {
+  font-family: var(--copy-font);
+  font-size: clamp(19px, 1.71875vw, 22px);
+  font-weight: 300;
+  line-height: 1.55;
+  margin: 0;
+  text-align: center;
+}
+
+.story-copy--wide {
+  padding: 45px 0;
+}
+
+.story-copy--final {
+  margin-bottom: 0;
+  padding-bottom: 75px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --gap: 16px;
+    --section-gap: 48px;
+  }
+
+  .photo-row--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gap: 14px;
+    --section-gap: 38px;
+    --side: 18px;
+  }
+
+  .hero {
+    min-height: 560px;
+  }
+
+  .photo-row--two,
+  .photo-row--three {
+    grid-template-columns: 1fr;
+  }
+
+  .cover-screen {
+    height: 68svh;
+    min-height: 460px;
+  }
+
+  .story-copy {
+    padding: 12px 0;
+  }
+
+  .story-copy p {
+    text-align: left;
+  }
+}
