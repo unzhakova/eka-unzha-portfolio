@@ -1,0 +1,124 @@
+Eka Unzha Site Design Rules
+1. Base Surface
+Background color: #202020.
+Do not use warm neutrals anywhere in the core UI: no beige, cream, brown, warm gray.
+Body background and .stage background must both stay var(--ground).
+Horizontal overflow must stay hidden: overflow-x: hidden.
+Vertical scroll is allowed: overflow-y: auto.
+2. Scene Width And Desktop Behavior
+Main composition width limit: --scene-max: 1280px.
+The central scene is calculated as:
+--scene-offset: max(0px, calc((100vw - 1280px) / 2));
+In JS:
+sceneWidth = Math.min(viewportWidth, 1280)
+sceneOffset = Math.max(0, (viewportWidth - 1280) / 2)
+After 1280px, the line/text composition must not keep stretching horizontally. Extra width becomes outer black space, while triangle image masks may continue growing through triangleGrowth.
+3. Fonts
+Main font: Space Grotesk.
+Handwritten note font: Nothing You Could Do.
+Fallbacks:
+--font-display: "Space Grotesk", Arial, Helvetica, sans-serif;
+--font-body: "Space Grotesk", Arial, Helvetica, sans-serif;
+--font-note: "Nothing You Could Do", "Segoe Print", cursive;
+4. Typography Scale
+Site title:
+font-size: clamp(4.8rem, min(7vw, 5.6rem), 8.2rem);
+font-weight: 500;
+line-height: 0.72;
+color: #f4f7f8;
+text-transform: uppercase;
+Series title:
+font-size: clamp(2.2rem, min(4.2vw, 3.36rem), 4rem);
+font-weight: 500;
+line-height: 0.76;
+text-transform: uppercase;
+white-space: nowrap;
+Body/description text:
+font-size: clamp(0.78rem, 0.86vw, 0.95rem);
+font-weight: 300;
+line-height: 1.28;
+color: rgba(238, 242, 244, 0.78);
+Menu:
+font-size: 0.72rem;
+font-weight: 500;
+text-transform: uppercase;
+5. Series Caption Pattern
+Every project triangle uses the same text structure:
+Series title: .series h2
+Dry factual description: .series-description
+Handwritten emotional note: .series-note
+Do not use location/date metadata in the current featured caption pattern unless we intentionally add a fourth text type.
+Handwritten note settings:
+color: rgba(120, 215, 216, 0.88);
+font-family: var(--font-note);
+font-size: clamp(0.72rem, 0.78vw, 0.86rem);
+font-weight: 400;
+line-height: 1.05;
+max-width: 12.6rem;
+transform: rotate(-2deg);
+text-transform: none;
+Mobile/tablet handwritten note max-width: 9.6rem.
+6. Line Geometry
+The homepage line is generated in drawing.js, not manually adjusted in CSS.
+Canonical reference viewport:
+{ width: 786, height: 1536 }
+The source points in drawing.js are the canonical geometry. Do not visually drag the SVG by CSS if the line is wrong; update the source points or the angle logic.
+Top line exits above the viewport using pointAtY(..., -80).
+Important point ranges:
+upperCornerX: { min: 0.5, max: 0.9 }
+seriesAnchorX: { min: 0.5, max: 0.6 }
+These ranges prevent key line points from drifting freely across the screen.
+7. Triangle Geometry
+Photos are clipped with SVG clipPath, not CSS masks.
+Images use:
+preserveAspectRatio="xMidYMid slice"
+Default homepage image treatment:
+filter: grayscale(1) contrast(1.24) brightness(0.78);
+The line path must render after the images inside the SVG, so the line stays visually above the photo.
+First triangle points are currently:
+[lineGeometry.p3, firstImageTop, lineGeometry.p4]
+Second triangle points are currently:
+[lineGeometry.p8, secondTopInset, secondLowerPoint]
+Second triangle lower edge angle: 18deg to horizontal.
+8. Text Positioning Relative To Triangles
+Series text must be positioned from triangle bounds in JS.
+Vertical position:
+y = bounds.y + bounds.height / 2
+transform: translateY(-50%)
+Horizontal gap:
+18px when viewport <= 820px
+28px when viewport > 820px
+Safe viewport padding:
+20px when viewport <= 820px
+48px when viewport > 820px
+Text may overlap photo only when the viewport does not have enough width for natural placement. Do not add separate “intentional overlap” mobile logic.
+Current rule:
+x = clamp(naturalX, minX, maxX)
+9. Layering
+.drawing is z-index: 2.
+.identity, .nav, .series are z-index: 3.
+.folio is z-index: 4.
+Inside the SVG, images come before the path. That is what keeps the line above the photo.
+10. Navigation Rule
+Do not mix category labels, project labels, and utility links in one primary menu level.
+Categories: Fashion Week, Music, Motorsport, etc.
+Projects: The Voice, The Edge, etc.
+Utility: About, Contact, All Series.
+If the top/right menu becomes category navigation, About and Contact should move to a secondary location or footer, not disappear.
+11. Homepage Structure
+Current intended homepage structure:
+Intro identity block.
+Featured project triangles.
+Later: category triangle structure.
+Footer with contact and utility links.
+Footer can be at the bottom, but contact must also be reachable before the footer through a secondary link or utility element.
+12. Do Not Change Casually
+Do not change these without an intentional redesign decision:
+#202020 background.
+1280px scene lock.
+Space Grotesk as main font.
+Nothing You Could Do as note font.
+SVG line generated through point/angle logic.
+Triangle captions positioned from triangle bounds.
+Section titles allowed to stay close to or overlap photo geometry when constrained.
+Line rendered above photo.
