@@ -1,1 +1,2 @@
 - [Design Rules](design-rules.md) — canonical visual rules for the Eka Unzha site; check before any UI change
+- [Homepage Backup](homepage-backup.md) — pre-redesign snapshot of the main page and where to find it
