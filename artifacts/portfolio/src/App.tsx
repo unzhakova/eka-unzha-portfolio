@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useRoute } from "wouter";
 import Footer from "@/components/Footer";
 import Home from "@/pages/Home";
 import ProjectDetail from "@/pages/ProjectDetail";
@@ -11,6 +11,7 @@ import VougalPage from "@/pages/VougalPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
+  const [onHome] = useRoute("/");
   return (
     <>
       <Switch>
@@ -24,7 +25,7 @@ function Router() {
         <Route path="/stories/vougal" component={VougalPage} />
         <Route component={NotFound} />
       </Switch>
-      <Footer />
+      {!onHome && <Footer />}
     </>
   );
 }
