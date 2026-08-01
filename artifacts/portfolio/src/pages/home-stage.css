@@ -103,12 +103,15 @@
 .series {
   left: calc(var(--scene-offset) + min(56vw, 716.8px));
   width: max-content;
+  /* The heading drives the block width, so it needs a ceiling of its own —
+     without one a long title stretches the block past the scene. */
+  max-width: min(40vw, 512px);
 }
 
 .series--first {
-  /* Every size in this block is scaled to 10/12 of the shared scale. */
+  /* Heading is scaled to 10/12 of the shared scale; body text is not, so every
+     series description reads at the same size. */
   --type-series-title: clamp(1.83rem, min(3.5vw, 2.8rem), 3.33rem);
-  --type-body: clamp(0.65rem, 0.72vw, 0.79rem);
   top: var(--series-first-y, 49vh);
   left: var(--series-first-x, calc(var(--scene-offset) + min(56vw, 716.8px)));
   transform: translateY(-50%);
@@ -127,6 +130,8 @@
 .series--third {
   top: var(--series-third-y, 190vh);
   left: var(--series-third-x, calc(var(--scene-offset) + min(56vw, 716.8px)));
+  /* Paired beside its triangle here, so the anchor is the block's middle. */
+  transform: translateY(-50%);
 }
 
 .series h2 {
@@ -139,7 +144,6 @@
   -webkit-background-clip: text;
   line-height: 0.76;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .series p:not(.series-meta):not(.series-note) {
@@ -234,6 +238,8 @@
 
   .series {
     left: clamp(50vw, 56vw, 60vw);
+    /* 40vw would collapse the block into a thin column at phone widths. */
+    max-width: 62vw;
   }
 
   .series--first {
@@ -249,14 +255,29 @@
   .series--third {
     top: var(--series-third-y, 190vh);
     left: var(--series-third-x, clamp(50vw, 56vw, 60vw));
+    /* Stacked here: the anchor is the block's top edge, not its middle. */
+    transform: none;
   }
 
   .series p:not(.series-meta):not(.series-note) {
     max-width: 10.2rem;
   }
 
+  /* Stacked under its triangle, this block has the heading's full width to use.
+     Matching it costs nothing: the heading already sets the block width, so the
+     block neither grows nor shifts. */
+  .series--third p:not(.series-meta):not(.series-note) {
+    max-width: none;
+  }
+
   .series .series-note {
     max-width: 9.6rem;
+  }
+
+  /* Same reasoning as the description above — the heading already sets the
+     block width, so filling it moves nothing. */
+  .series--third p.series-note {
+    max-width: none;
   }
 
   .folio {

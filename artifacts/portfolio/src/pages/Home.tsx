@@ -318,10 +318,12 @@ export default function Home() {
           ? bounds.x - elementWidth - seriesGap(viewportWidth)
           : bounds.x + bounds.width + seriesGap(viewportWidth);
       const x = clamp(naturalX, minX, maxX);
-      const y =
-        seriesBlock.verticalAlign === "below"
-          ? bounds.y + bounds.height + seriesGap(viewportWidth)
-          : bounds.y + bounds.height / 2;
+      // Stacking is a narrow-screen concession: beside the triangle there is no
+      // room for a readable column. Wide screens always keep the two-column pair.
+      const stacked = seriesBlock.verticalAlign === "below" && viewportWidth <= 820;
+      const y = stacked
+        ? bounds.y + bounds.height + seriesGap(viewportWidth)
+        : bounds.y + bounds.height / 2;
       document.documentElement.style.setProperty(seriesBlock.xVar, `${x}px`);
       document.documentElement.style.setProperty(seriesBlock.yVar, `${y}px`);
     }
@@ -332,7 +334,10 @@ export default function Home() {
       triangleGrowth: number
     ) {
       const activeWidth = sceneWidth(viewportWidth);
-      const runRatio = viewportWidth <= 820 ? 0.56 : 0.52 + triangleGrowth * 0.08;
+      // Shorter run keeps this vertex further right, which lengthens the third
+      // triangle's upper edge and so enlarges that triangle. Costs width on the
+      // second triangle — that trade is intentional.
+      const runRatio = viewportWidth <= 820 ? 0.40 : 0.36 + triangleGrowth * 0.08;
       const run = activeWidth * runRatio;
       const minX = sceneOffset(viewportWidth) + triangleLeftInset(activeWidth);
       const x = Math.max(minX, apex.x - run);
@@ -496,9 +501,9 @@ export default function Home() {
       </nav>
 
       <section className="series series--first" aria-label="Featured series">
-        <h2>The Voice</h2>
-        <p className="series-description">A single show, observed through rehearsal, pressure, and bodies in motion.</p>
-        <p className="series-note">Spiritual intensity meets the raw truth of sweat and flesh.</p>
+        <h2>The Friction of&nbsp;Access</h2>
+        <p className="series-description">A documentary photography of a music video production, capturing the uncurated reality of a working crew.</p>
+        <p className="series-note">The boundary between the desire to be seen and the need to work unseen.</p>
       </section>
 
       <section className="series series--second" aria-label="Second featured series">
@@ -508,9 +513,9 @@ export default function Home() {
       </section>
 
       <section className="series series--third" aria-label="Third featured series">
-        <h2>The Drift</h2>
-        <p className="series-description">A slower pass through the same night, kept at the edge of the frame.</p>
-        <p className="series-note">What the room forgets once the lights go down.</p>
+        <h2>Immersive Observation</h2>
+        <p className="series-description">Concert reportage of an indie music performance, documenting the environment from soundcheck through the live show.</p>
+        <p className="series-note">Is the photographer an invisible observer, or just a human in the room who gets involved?</p>
       </section>
 
       <p className="folio">Index / selected sequence</p>
