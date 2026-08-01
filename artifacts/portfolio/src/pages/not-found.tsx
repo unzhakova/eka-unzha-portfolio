@@ -1,21 +1,23 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Link } from "wouter";
+import SiteIdentity from "@/components/SiteIdentity";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
+    <>
+      <SiteIdentity />
+      <main className="min-h-screen bg-[#202020] flex items-center px-[7vw]">
+        <div>
+          <p className="text-[clamp(2.4rem,7vw,4.6rem)] leading-[0.86] uppercase text-[#f4f7f8] font-medium">
+            Nothing here
           </p>
-        </CardContent>
-      </Card>
-    </div>
+          <Link
+            href="/"
+            className="mt-8 inline-block text-[0.72rem] tracking-[0.1em] uppercase text-white/60 hover:text-white transition-colors"
+          >
+            Index
+          </Link>
+        </div>
+      </main>
+    </>
   );
 }

@@ -1,0 +1,247 @@
+/* Side menu — one component for the home stage, category pages and stories.
+   Colours and type follow home-stage.css. */
+
+.site-nav {
+  /* Two movements, deliberately unequal. Entering the block opens it a little;
+     landing on one item pushes its neighbours much further. The second must
+     stay the stronger of the two — it is the one that answers the pointer. */
+
+  /* Push away from the hovered item. */
+  --nav-spread: 1.15rem;
+  /* Fan on entering the block. Each step widens the 15px resting pitch by the
+     same amount. */
+  --nav-fan: 8px;
+  /* Zero: the columns are already held apart by each item's own padding, which
+     is there to widen the pointer target. Any gap on top of that is dead space. */
+  --nav-gap: 0rem;
+  --nav-ink: var(--silver-text, #d9dee2);
+  --nav-ink-dim: var(--silver-dim, rgba(217, 222, 226, 0.58));
+  /* Deeper than the resting dim: used only while the pointer is picking one. */
+  --nav-ink-faint: rgba(217, 222, 226, 0.28);
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  gap: var(--nav-gap);
+  /* Stretch, not flex-start: every item's box becomes as tall as the longest
+     word, so a short label like MUSIC is as easy to hit as FASHION WEEK. The
+     text still starts at the top, so nothing moves on screen. */
+  align-items: stretch;
+  /* Neither the fan nor the spread may change the block's measured width: the
+     home stage reads offsetWidth to keep the menu inside the right margin, and
+     it measures once per draw. Reserving the outermost item's full excursion
+     here lets everything move for free. */
+  padding-inline: calc(var(--nav-fan) * 1.5 + var(--nav-spread));
+}
+
+.site-nav__item {
+  position: relative;
+  display: block;
+  margin: 0;
+  /* Sets the column pitch to 15px: the type column is 8px wide and the gap is
+     zero, so this padding is the whole of the step — and it doubles as the
+     pointer target. The text runs vertically, so the horizontal axis is the
+     block axis here; padding-inline would pad the wrong edges. */
+  padding-block: 3.35px;
+  color: var(--nav-ink);
+  font-family: var(--font-display);
+  font-size: var(--type-menu, 0.72rem);
+  line-height: 0.72;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  /* Two independent movements — the fan on approach and the push away from the
+     hovered item — composed into the single transform each element gets. */
+  --fan: 0px;
+  --shift: 0px;
+  font-weight: 300;
+  transform: translateX(calc(var(--fan) + var(--shift)));
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1),
+    color 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.site-nav__item.is-current {
+  color: var(--nav-ink);
+}
+
+/* Only recede once there is somewhere to recede from. On the home page nothing
+   is current, and dimming every item there would read as four disabled links. */
+.site-nav:has(.is-current) .site-nav__item:not(.is-current) {
+  color: var(--nav-ink-dim);
+}
+
+/* Desktop only, on two counts. The pointer must be able to hover and to hit a
+   small target, or a touch device latches a hover state it can never release.
+   And the viewport must be above the breakpoint: below it the whole column is a
+   single tap target that opens the panel, so fanning it into four separate
+   items would promise something that is not there. A narrow window on a mouse
+   machine satisfies the first test but not the second. */
+@media (hover: hover) and (pointer: fine) and (min-width: 821px) {
+  /* Approaching the block opens it. At rest four columns share 60px, which is a
+     hard target to acquire — and one that moves, since hovering shifts its
+     neighbours. Fanning out on approach gives the pointer somewhere to land
+     before it has to choose. */
+  .site-nav:hover .site-nav__item:nth-child(1) {
+    --fan: calc(var(--nav-fan) * -1.5);
+  }
+
+  .site-nav:hover .site-nav__item:nth-child(2) {
+    --fan: calc(var(--nav-fan) * -0.5);
+  }
+
+  .site-nav:hover .site-nav__item:nth-child(3) {
+    --fan: calc(var(--nav-fan) * 0.5);
+  }
+
+  .site-nav:hover .site-nav__item:nth-child(4) {
+    --fan: calc(var(--nav-fan) * 1.5);
+  }
+
+  /* Once the menu is open there is empty space between the columns, so each item
+     can claim some of it. Gated on the open state because at rest the columns
+     touch and the overlays would steal each other's clicks. */
+  .site-nav:hover .site-nav__item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -3px;
+    bottom: 0;
+    left: -3px;
+  }
+
+  /* Receding is the whole of the hover response now, so it goes further than the
+     resting dim — at 0.58 against a bright neighbour the difference barely
+     registers on 11.5px type. */
+  .site-nav:hover .site-nav__item {
+    color: var(--nav-ink-faint);
+  }
+
+  .site-nav .site-nav__item:hover {
+    color: var(--nav-ink);
+  }
+
+  /* On top of the fan: everything after the hovered item slides further away... */
+  .site-nav__item:hover ~ .site-nav__item {
+    --shift: var(--nav-spread);
+  }
+
+  /* ...and everything before it slides the other way. */
+  .site-nav__item:has(~ .site-nav__item:hover) {
+    --shift: calc(var(--nav-spread) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__item {
+    transition: color 240ms linear;
+  }
+
+  .site-nav__item {
+    transform: none;
+  }
+}
+
+/* Rail — the menu on category and story pages. Anchored to the top of the
+   document opposite the wordmark and scrolling away with it, so neither sits
+   over the photographs. The home stage keeps its own anchors in home-stage.css
+   and never gets this class. */
+.site-nav--rail {
+  position: absolute;
+  top: clamp(1.1rem, 3.2vh, 2.2rem);
+  right: clamp(1.4rem, 7vw, 6rem);
+  z-index: 40;
+}
+
+.site-nav--rail .site-nav__item {
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.85);
+}
+
+/* Trigger — invisible, covers the whole column, exists only below the
+   breakpoint. Rotated text at this size cannot offer per-item tap targets. */
+.site-nav__trigger {
+  display: none;
+  position: absolute;
+  inset: calc(var(--nav-spread) * -1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-width: 820px) {
+  .site-nav {
+    /* No spread here — the whole column is one tap target. */
+    --nav-spread: 0.4rem;
+  }
+
+  .site-nav__item {
+    font-size: 0.66rem;
+    pointer-events: none;
+  }
+
+  .site-nav__trigger {
+    display: block;
+  }
+}
+
+/* Full-screen panel — the only place the menu offers real tap targets --------- */
+
+.site-nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--ground, #202020);
+}
+
+.site-nav-overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+}
+
+.site-nav-overlay__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0 8vw;
+}
+
+.site-nav-overlay__item {
+  display: block;
+  min-height: 48px;
+  padding: 0.5rem 0;
+  color: var(--silver-text, #d9dee2);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 9vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.18;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-nav-overlay__panel:has(.is-current) .site-nav-overlay__item:not(.is-current) {
+  color: var(--silver-dim, rgba(217, 222, 226, 0.58));
+}
+
+.site-nav-overlay__close {
+  position: absolute;
+  right: 8vw;
+  bottom: 8vh;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--silver-dim, rgba(217, 222, 226, 0.58));
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}

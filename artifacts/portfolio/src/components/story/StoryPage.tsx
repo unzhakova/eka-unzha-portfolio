@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { Link, useRoute } from "wouter";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
+import SiteNav from "@/components/nav/SiteNav";
+import SiteIdentity from "@/components/SiteIdentity";
+import { categoryBySlug, nextStory, storyBySlug } from "@/data/site";
 import "./story.css";
 
 export type Ratio = "landscape" | "portrait" | "banner" | "panorama";
@@ -63,6 +67,12 @@ export default function StoryPage({
   blocks,
 }: StoryPageProps) {
   const [openAt, setOpenAt] = useState(-1);
+  // Taken from the route rather than a prop so the four story pages stay pure
+  // block lists — the navigation is the site's concern, not theirs.
+  const [, params] = useRoute("/stories/:slug");
+  const story = params?.slug ? storyBySlug(params.slug) : undefined;
+  const parent = story ? categoryBySlug(story.category) : undefined;
+  const following = story ? nextStory(story) : undefined;
 
   const url = (file: string) => `/photos/${base}/${file}`;
   const photos = collectPhotos(blocks);
@@ -81,6 +91,9 @@ export default function StoryPage({
 
   return (
     <div className={bright ? "story story--bright" : "story"}>
+      <SiteIdentity />
+      <SiteNav current={story?.category} className="site-nav--rail" />
+
       <section
         className="story-hero"
         aria-label={title}
@@ -194,6 +207,29 @@ export default function StoryPage({
             );
         }
       })}
+
+      {/* The only decision point at the end of a story: carry on inside this
+          category, or step back up to it when the sequence runs out. */}
+      {parent && (
+        <nav className="story-next" aria-label="Continue">
+          {following ? (
+            <>
+              <Link href={`/stories/${following.slug}`} className="story-next__forward">
+                <span className="story-next__label">Next</span>
+                <span className="story-next__title">{following.title}</span>
+              </Link>
+              <Link href={`/${parent.slug}`} className="story-next__up">
+                All {parent.label}
+              </Link>
+            </>
+          ) : (
+            <Link href={`/${parent.slug}`} className="story-next__forward">
+              <span className="story-next__label">End of sequence</span>
+              <span className="story-next__title">{parent.label}</span>
+            </Link>
+          )}
+        </nav>
+      )}
 
       <Lightbox
         open={openAt >= 0}

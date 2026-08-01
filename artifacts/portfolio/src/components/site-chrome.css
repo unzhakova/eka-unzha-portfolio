@@ -1,0 +1,75 @@
+/* Footer and the identity link — the two fixed points of the navigation system.
+   Neither is a bar: a fixed strip would cut across the full-bleed covers that
+   the stories are built from. */
+
+.site-footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  gap: 0.62rem;
+  align-items: baseline;
+  justify-content: flex-start;
+  padding: clamp(3.4rem, 9vh, 6rem) clamp(1.4rem, 7vw, 6rem) clamp(2.2rem, 6vh, 3.4rem);
+  background: var(--ground, #202020);
+  color: var(--silver-dim, rgba(217, 222, 226, 0.58));
+  font-family: var(--font-display);
+  font-size: var(--type-menu, 0.72rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-footer__item {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: color 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.site-footer__item:hover,
+.site-footer__item:focus-visible {
+  color: var(--silver-text, #d9dee2);
+}
+
+.site-footer__rule {
+  color: rgba(217, 222, 226, 0.28);
+}
+
+/* Identity — the way back to the index from every inner page. Scrolls away with
+   the page: pinned, it ends up sitting on top of the photographs. */
+.site-identity {
+  position: absolute;
+  top: clamp(1.1rem, 3.2vh, 2.2rem);
+  /* Same inset as the page content, so the wordmark shares the left edge with
+     the heading underneath it. */
+  left: clamp(1.4rem, 7vw, 6rem);
+  z-index: 40;
+  color: var(--silver-text, #d9dee2);
+  font-family: var(--font-display);
+  font-size: var(--type-menu, 0.72rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.85);
+  transition: color 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.site-identity:hover,
+.site-identity:focus-visible {
+  color: #ffffff;
+}
+
+@media (max-width: 820px) {
+  .site-footer {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+}

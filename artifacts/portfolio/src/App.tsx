@@ -1,31 +1,46 @@
-import { Switch, Route, Router as WouterRouter, useRoute } from "wouter";
-import Footer from "@/components/Footer";
+import { useEffect } from "react";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
+import SiteFooter from "@/components/SiteFooter";
 import Home from "@/pages/Home";
 import ProjectDetail from "@/pages/ProjectDetail";
 import About from "@/pages/About";
-import Contact from "@/pages/Contact";
+import Category from "@/pages/Category";
 import CclivePage from "@/pages/CclivePage";
 import ObedvePage from "@/pages/ObedvePage";
 import IowaPage from "@/pages/IowaPage";
 import VougalPage from "@/pages/VougalPage";
 import NotFound from "@/pages/not-found";
 
+/** Client-side routing keeps the scroll position of the page you left, so a
+ *  link followed from deep inside a story opens the next page halfway down. */
+function ScrollToTop() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+
+  return null;
+}
+
 function Router() {
-  const [onHome] = useRoute("/");
   return (
     <>
+      <ScrollToTop />
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/projects/:slug" component={ProjectDetail} />
         <Route path="/about" component={About} />
-        <Route path="/contact" component={Contact} />
         <Route path="/stories/cclive" component={CclivePage} />
         <Route path="/stories/obedve" component={ObedvePage} />
         <Route path="/stories/iowa" component={IowaPage} />
         <Route path="/stories/vougal" component={VougalPage} />
+        {/* Categories claim the top level, so this has to stay last — it would
+            otherwise swallow every single-segment path above it. */}
+        <Route path="/:slug" component={Category} />
         <Route component={NotFound} />
       </Switch>
-      {!onHome && <Footer />}
+      <SiteFooter />
     </>
   );
 }

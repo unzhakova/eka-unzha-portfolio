@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import SiteNav from "@/components/nav/SiteNav";
 import "./home-stage.css";
 
 type Point = { x: number; y: number };
@@ -8,7 +9,7 @@ type SeriesBlock = {
   xVar: string;
   yVar: string;
   side: string;
-  verticalAlign?: string;
+  verticalAlign?: "below";
 };
 
 export default function Home() {
@@ -27,20 +28,20 @@ export default function Home() {
         xVar: "--series-first-x",
         yVar: "--series-first-y",
         side: "after",
+        verticalAlign: "below",
       },
       {
         element: document.querySelector(".series--second") as HTMLElement | null,
         xVar: "--series-second-x",
         yVar: "--series-second-y",
         side: "before",
+        verticalAlign: "below",
       },
       {
         element: document.querySelector(".series--third") as HTMLElement | null,
         xVar: "--series-third-x",
         yVar: "--series-third-y",
         side: "after",
-        // Sits below its triangle rather than centred on it, so the block reads as
-        // the next item in the column instead of a label beside the shape.
         verticalAlign: "below",
       },
     ];
@@ -59,10 +60,36 @@ export default function Home() {
       p9: { x: 735, y: 1044 },
     };
 
-    // How much blunter each triangle tip is than the source drawing, in degrees.
-    // Both work by swinging the descending edge down, so the line below moves too.
-    const apexWidening = { first: 10, second: 10 };
-    const secondLowerAngle = 18 + apexWidening.second;
+    // How much blunter the first triangle's tip is than the source drawing, in
+    // degrees. It works by swinging the descending edge down, so the line below
+    // moves too. The lower two triangles no longer trace the source drawing.
+    const apexWidening = { first: 20 };
+    // Half the base of a 60°-apex triangle, per unit of run from base to tip —
+    // tan(30°). Both lower triangles are built from it, so both are equilateral.
+    const equilateralHalf = Math.tan(Math.PI / 6);
+    // Base-to-tip run as a share of the usable width. Large enough that a photo
+    // reads as a photo rather than a sliver; the height cap below keeps it sane.
+    const triangleSpanRatio = 0.78;
+    // Each lower triangle is turned by its own angle, so the two never line up on a
+    // shared axis. Without this both sit on a vertical base facing the centre and
+    // read as mirror images of one another.
+    const triangleTilt = { second: -22, third: 16 };
+    // Deliberately mismatched wander shapes: the two connectors between triangles
+    // must not rhyme with each other. Offsets are fractions of the scene width.
+    const gapWander = {
+      first: [
+        { t: 0.18, dx: -0.11, dy: 0.01 },
+        { t: 0.41, dx: 0.09, dy: -0.02 },
+        { t: 0.64, dx: -0.14, dy: 0.03 },
+        { t: 0.85, dx: 0.04, dy: 0.02 },
+      ],
+      second: [
+        { t: 0.15, dx: 0.12, dy: 0.02 },
+        { t: 0.37, dx: -0.06, dy: -0.01 },
+        { t: 0.59, dx: 0.15, dy: 0.04 },
+        { t: 0.81, dx: -0.10, dy: 0.01 },
+      ],
+    };
     const referenceViewport = { width: 786, height: 1536 };
     const sceneMaxWidth = 1280;
     const pointRanges = {
@@ -151,10 +178,6 @@ export default function Home() {
       p2p3: segment("p2", "p3"),
       p3p4: segment("p3", "p4"),
       p4p5: segment("p4", "p5"),
-      p5p6: segment("p5", "p6"),
-      p6p7: segment("p6", "p7"),
-      p7p8: segment("p7", "p8"),
-      p8p9: segment("p8", "p9"),
     };
 
     // The first tip opens by swinging p3 -> p4 further down; the upper edge of that
@@ -214,7 +237,6 @@ export default function Home() {
     function buildGeometry(
       viewportWidth: number,
       viewportHeight: number,
-      drawingHeight: number,
       offsetX = 0,
       minApexY = 0
     ) {
@@ -241,16 +263,6 @@ export default function Home() {
           viewportWidth
         )
       );
-      const p5 = add(p4, multiply(segments.p4p5.direction, segments.p4p5.length * scale));
-      const p6 = add(p5, multiply(segments.p5p6.direction, segments.p5p6.length * scale));
-      const p7 = add(p6, multiply(segments.p6p7.direction, segments.p6p7.length * scale));
-      const p8 = pointAtX(p7, segments.p7p8.direction, viewportWidth - edgeInset);
-      const p9 = add(p8, multiply(segments.p8p9.direction, segments.p8p9.length * scale * 1.18));
-      const p10Length = Math.max(
-        segments.p8p9.length * scale * 1.15,
-        (drawingHeight + 90 - p9.y) / segments.p8p9.direction.y
-      );
-      const p10 = add(p9, multiply(segments.p8p9.direction, p10Length));
       // Keep the upper apex below the header text: shift the whole chain down by the
       // shortfall so every segment angle stays intact and the line never breaks.
       const offsetY = Math.max(0, minApexY - p2.y);
@@ -263,12 +275,6 @@ export default function Home() {
         p3: offsetPoint(p3),
         imageTop: offsetPoint(imageTop),
         p4: offsetPoint(p4),
-        p5: offsetPoint(p5),
-        p6: offsetPoint(p6),
-        p7: offsetPoint(p7),
-        p8: offsetPoint(p8),
-        p9: offsetPoint(p9),
-        p10: offsetPoint(p10),
       };
     }
 
@@ -297,74 +303,179 @@ export default function Home() {
       return viewportWidth <= 820 ? 18 : 28;
     }
 
-    function safePadding(viewportWidth: number) {
-      return viewportWidth <= 820 ? 20 : 48;
+    // Stacked blocks need more air than paired ones. Beside a triangle the gap is
+    // measured against a solid edge, but underneath it the nearest thing above is a
+    // single vertex, so the same number reads as the text sticking to the point.
+    function stackedGap(viewportWidth: number) {
+      return viewportWidth <= 480 ? 44 : 56;
     }
 
-    function positionSeries(
-      seriesBlock: SeriesBlock,
-      bounds: { x: number; y: number; width: number; height: number },
-      viewportWidth: number
-    ) {
+    function safePadding(viewportWidth: number) {
+      // Narrow screens have no margin column of their own, so this is the only thing
+      // holding the text off the edge — 20 read as flush against it.
+      return viewportWidth <= 820 ? 30 : 48;
+    }
+
+    // How far the triangle actually reaches left and right across one horizontal band
+    // — its silhouette there, not its bounding box. The two differ by a lot on a
+    // sloped edge: a corner far above the text would otherwise push the block away by
+    // a distance that is nowhere visible on screen.
+    function spanAcrossBand(points: Point[], top: number, bottom: number) {
+      const xs: number[] = [];
+      points.forEach((from, index) => {
+        const to = points[(index + 1) % points.length];
+        if (from.y >= top && from.y <= bottom) {
+          xs.push(from.x);
+        }
+        [top, bottom].forEach((edgeY) => {
+          if (from.y !== to.y && (from.y - edgeY) * (to.y - edgeY) < 0) {
+            xs.push(from.x + ((to.x - from.x) * (edgeY - from.y)) / (to.y - from.y));
+          }
+        });
+      });
+      return xs.length ? { min: Math.min(...xs), max: Math.max(...xs) } : null;
+    }
+
+    function positionSeries(seriesBlock: SeriesBlock, points: Point[], viewportWidth: number) {
       if (!seriesBlock.element) {
         return;
       }
+      const bounds = pointBounds(points);
       const padding = safePadding(viewportWidth);
+      const gap = seriesGap(viewportWidth);
       const elementWidth = seriesBlock.element.offsetWidth;
+      const elementHeight = seriesBlock.element.offsetHeight;
       const minX = padding;
       const maxX = Math.max(minX, viewportWidth - elementWidth - padding);
-      const naturalX =
-        seriesBlock.side === "before"
-          ? bounds.x - elementWidth - seriesGap(viewportWidth)
-          : bounds.x + bounds.width + seriesGap(viewportWidth);
-      const x = clamp(naturalX, minX, maxX);
-      // Stacking is a narrow-screen concession: beside the triangle there is no
-      // room for a readable column. Wide screens always keep the two-column pair.
-      const stacked = seriesBlock.verticalAlign === "below" && viewportWidth <= 820;
+      // Stacking is a narrow-screen concession: beside the triangle there is no room
+      // for a readable column. Wide screens always keep the two-column pair. Stacked
+      // blocks anchor on their top edge, the rest stay centred on their triangle.
+      const stacked = stackedBlock(seriesBlock, viewportWidth);
       const y = stacked
-        ? bounds.y + bounds.height + seriesGap(viewportWidth)
+        ? bounds.y + bounds.height + stackedGap(viewportWidth)
         : bounds.y + bounds.height / 2;
-      document.documentElement.style.setProperty(seriesBlock.xVar, `${x}px`);
+      // Stacked, the block clears the shape entirely, so the whole width is what it
+      // has to dodge. Paired, only the part of the shape it sits level with matters.
+      const span =
+        (stacked ? null : spanAcrossBand(points, y - elementHeight / 2, y + elementHeight / 2)) ??
+        { min: bounds.x, max: bounds.x + bounds.width };
+      const naturalX =
+        seriesBlock.side === "before" ? span.min - elementWidth - gap : span.max + gap;
+      document.documentElement.style.setProperty(
+        seriesBlock.xVar,
+        `${clamp(naturalX, minX, maxX)}px`
+      );
       document.documentElement.style.setProperty(seriesBlock.yVar, `${y}px`);
     }
 
-    function secondTriangleLowerPoint(
-      apex: { x: number; y: number },
-      viewportWidth: number,
-      triangleGrowth: number
-    ) {
-      const activeWidth = sceneWidth(viewportWidth);
-      // Shorter run keeps this vertex further right, which lengthens the third
-      // triangle's upper edge and so enlarges that triangle. Costs width on the
-      // second triangle — that trade is intentional.
-      const runRatio = viewportWidth <= 820 ? 0.40 : 0.36 + triangleGrowth * 0.08;
-      const run = activeWidth * runRatio;
-      const minX = sceneOffset(viewportWidth) + triangleLeftInset(activeWidth);
-      const x = Math.max(minX, apex.x - run);
-      const lowerAngle = (secondLowerAngle * Math.PI) / 180;
-      return {
-        x,
-        y: apex.y + (apex.x - x) * Math.tan(lowerAngle),
-      };
+    // The block if it stacks under its triangle at this width, otherwise null — it
+    // is beside the triangle then, and the band below owes it no room.
+    function stackedBlock(seriesBlock: SeriesBlock, viewportWidth: number) {
+      return seriesBlock.verticalAlign === "below" && viewportWidth <= 820
+        ? seriesBlock
+        : null;
     }
 
-    // A copy of the first triangle's motif — approach, tip at the left edge, climb
-    // back to the right — restarted from wherever the second triangle leaves off.
-    function thirdMotif(entry: Point, viewportWidth: number) {
+    // Vertical room the wander band needs: enough for the text that sits in it plus
+    // breathing space at both ends, and never less than a legible wander of its own.
+    function gapHeight(seriesBlock: SeriesBlock | null, viewportWidth: number) {
+      const textHeight = seriesBlock?.element ? seriesBlock.element.offsetHeight : 0;
+      // Twice the stacked gap: one above the text, one below it before the next tip.
+      return Math.max(
+        textHeight + stackedGap(viewportWidth) * 2,
+        sceneWidth(viewportWidth) * 0.2
+      );
+    }
+
+    function seriesBottom(seriesBlock: SeriesBlock, viewportWidth: number, fallback: number) {
+      if (!seriesBlock.element) {
+        return fallback;
+      }
+      const anchor = parseFloat(
+        document.documentElement.style.getPropertyValue(seriesBlock.yVar) || "0"
+      );
+      // A stacked block is anchored on its top edge, a paired one on its middle.
+      return stackedBlock(seriesBlock, viewportWidth)
+        ? anchor + seriesBlock.element.offsetHeight
+        : anchor + seriesBlock.element.offsetHeight / 2;
+    }
+
+    // An equilateral triangle, turned by `tilt` and then re-seated so it still
+    // touches the scene edge it faces. Built at unit size first: rotation changes the
+    // bounding box, and the fit has to be measured on the turned shape, not the
+    // upright one.
+    //
+    // Returns the three vertices for the clip, plus the order the line walks them:
+    // in at the upper inner corner, out around the tip on the screen edge, down to
+    // the lower inner corner. That way the two drawn edges are the outer ones and the
+    // open side is the one facing the text, exactly as the first triangle does it.
+    function tiltedTriangle(
+      topY: number,
+      viewportWidth: number,
+      viewportHeight: number,
+      facing: "left" | "right",
+      tilt: number,
+      maxRun: number
+    ) {
       const activeWidth = sceneWidth(viewportWidth);
       const offsetX = sceneOffset(viewportWidth);
-      const approach = add(entry, multiply(segments.p8p9.direction, activeWidth * 0.18));
-      const tip = pointAtX(
-        approach,
-        segments.p2p3.direction,
-        offsetX + triangleLeftInset(activeWidth)
+      const inset = triangleLeftInset(activeWidth);
+      const available = activeWidth - inset * 2;
+      const direction = facing === "right" ? 1 : -1;
+      // Past 30° the tip stops being the outermost vertex and a base corner takes
+      // over, which would put the open side on the screen edge and send the line back
+      // up on itself. The turn has to stay inside that limit.
+      const safeTilt = clamp(tilt, -26, 26);
+      const unit = [
+        { x: -direction, y: -equilateralHalf },
+        { x: 0, y: 0 },
+        { x: -direction, y: equilateralHalf },
+      ].map((point) => rotateByDegrees(point, safeTilt));
+      const unitBounds = pointBounds(unit);
+      const run = Math.min(
+        available * triangleSpanRatio,
+        maxRun,
+        available / unitBounds.width,
+        (viewportHeight * 0.63) / unitBounds.height
       );
-      const imageTop = add(
-        approach,
-        multiply(segments.p2p3.direction, distance(approach, tip) * imageTopRatio)
+      const scaled = unit.map((point) => multiply(point, run));
+      const bounds = pointBounds(scaled);
+      // Re-seat: whichever corner ended up outermost after the turn is the one that
+      // has to sit on the edge, so the shape still breaks out of the text column.
+      const dx =
+        facing === "right"
+          ? offsetX + activeWidth - inset - (bounds.x + bounds.width)
+          : offsetX + inset - bounds.x;
+      const placed = scaled.map((point) => translate(point, dx, topY - bounds.y));
+      // The tip is whichever vertex reaches furthest towards the edge it faces; the
+      // other two are the open side, walked top-first so the line keeps descending.
+      const tip = placed.reduce((furthest, point) =>
+        (facing === "right" ? point.x > furthest.x : point.x < furthest.x) ? point : furthest
       );
-      const lower = pointAtX(tip, segments.p3p4.direction, offsetX + activeWidth * 0.55);
-      return { approach, tip, imageTop, lower };
+      const inner = placed.filter((point) => point !== tip).sort((a, b) => a.y - b.y);
+      return { points: placed, path: [inner[0], tip, inner[1]] };
+    }
+
+    function wander(
+      from: Point,
+      to: Point,
+      shape: { t: number; dx: number; dy: number }[],
+      viewportWidth: number
+    ) {
+      const activeWidth = sceneWidth(viewportWidth);
+      const offsetX = sceneOffset(viewportWidth);
+      const inset = triangleLeftInset(activeWidth);
+      return shape.map((step) => {
+        const base = mix(from, to, step.t);
+        return {
+          x: clamp(
+            base.x + step.dx * activeWidth,
+            offsetX + inset,
+            offsetX + activeWidth - inset
+          ),
+          y: base.y + step.dy * activeWidth,
+        };
+      });
     }
 
     function draw() {
@@ -386,38 +497,78 @@ export default function Home() {
       const lineGeometry = buildGeometry(
         sceneWidth(viewportWidth),
         viewportHeight,
-        baseHeight,
         sceneOffset(viewportWidth),
         identityBottom() + apexClearance(viewportWidth)
       );
-      const { p0, p1, p2, p3, p4, p5, p6, p7, p8 } = lineGeometry;
+      const { p0, p1, p2, p3, p4 } = lineGeometry;
       const triangleGrowth = clamp((viewportWidth - sceneMaxWidth) / (sceneMaxWidth * 0.5), 0, 1);
       const firstImageTop = mix(lineGeometry.imageTop, lineGeometry.p2, triangleGrowth * 0.72);
       const firstImagePoints = [lineGeometry.p3, firstImageTop, lineGeometry.p4];
-      const secondTopRatio = viewportWidth <= 820 ? 0.82 : 0.88 + triangleGrowth * 0.12;
-      const secondTopInset = add(
-        lineGeometry.p8,
-        multiply(
-          segments.p7p8.direction,
-          -distance(lineGeometry.p7, lineGeometry.p8) * secondTopRatio
-        )
-      );
-      const secondLowerPoint = secondTriangleLowerPoint(lineGeometry.p8, viewportWidth, triangleGrowth);
-      const secondImagePoints = [lineGeometry.p8, secondTopInset, secondLowerPoint];
-      const third = thirdMotif(secondLowerPoint, viewportWidth);
-      // Motif lengths scale with width while baseHeight scales with height, so on wide
-      // short viewports the last triangle outruns the canvas. Let the geometry set the
-      // height instead, otherwise the exit point lands above its own start and the
-      // closing segment doubles back upwards.
-      const drawingHeight = Math.max(baseHeight, third.lower.y + viewportHeight * 0.34);
-      const thirdExitPoint = pointAtY(third.lower, segments.p4p5.direction, drawingHeight + 90);
-      const thirdImagePoints = [third.tip, third.imageTop, third.lower];
       const firstTriangleBounds = pointBounds(firstImagePoints);
-      const secondTriangleBounds = pointBounds(secondImagePoints);
-      const thirdTriangleBounds = pointBounds(thirdImagePoints);
+      // Placed first because the wander band below starts under this block, not
+      // merely under the triangle it sits beside.
+      positionSeries(seriesBlocks[0], firstImagePoints, viewportWidth);
+
+      // Sized against the first triangle rather than the raw viewport: on a wide
+      // desktop a purely width-driven run turns these two into slabs that dwarf the
+      // shape they are supposed to rhyme with.
+      const lowerRun = firstTriangleBounds.width * 1.12;
+      const secondGapTop = Math.max(
+        p4.y,
+        seriesBottom(seriesBlocks[0], viewportWidth, p4.y) + seriesGap(viewportWidth)
+      );
+      const second = tiltedTriangle(
+        Math.max(
+          secondGapTop + gapHeight(null, viewportWidth),
+          // Same floor as below the second triangle: the first block's text is never
+          // approached closer than one stacked gap.
+          seriesBottom(seriesBlocks[0], viewportWidth, 0) + stackedGap(viewportWidth)
+        ),
+        viewportWidth,
+        viewportHeight,
+        "right",
+        triangleTilt.second,
+        lowerRun
+      );
+      const secondExit = second.path[2];
+      const secondWander = wander(p4, second.path[0], gapWander.first, viewportWidth);
+      // Placed before the next triangle exists, so its measured bottom can act as a
+      // floor for where that triangle is allowed to start.
+      positionSeries(seriesBlocks[1], second.points, viewportWidth);
+
+      const third = tiltedTriangle(
+        Math.max(
+          secondExit.y + gapHeight(stackedBlock(seriesBlocks[1], viewportWidth), viewportWidth),
+          // A hard floor under the text, independent of how the band above was sized:
+          // whatever else happens, the next triangle starts no closer than this.
+          seriesBottom(seriesBlocks[1], viewportWidth, 0) + stackedGap(viewportWidth)
+        ),
+        viewportWidth,
+        viewportHeight,
+        "left",
+        triangleTilt.third,
+        lowerRun
+      );
+      const thirdExit = third.path[2];
+      const thirdWander = wander(secondExit, third.path[0], gapWander.second, viewportWidth);
+      positionSeries(seriesBlocks[2], third.points, viewportWidth);
+
+      // Triangle heights scale with width while baseHeight scales with height, so on
+      // wide short viewports the last triangle outruns the canvas. Let the geometry
+      // set the height instead, otherwise the exit point lands above its own start
+      // and the closing segment doubles back upwards.
+      const drawingHeight = Math.max(
+        baseHeight,
+        thirdExit.y + viewportHeight * 0.34,
+        // When the last block stacks under the last triangle the canvas has to
+        // outlast it, otherwise it spills past the stage and loses its background.
+        thirdExit.y + gapHeight(stackedBlock(seriesBlocks[2], viewportWidth), viewportWidth),
+        seriesBottom(seriesBlocks[2], viewportWidth, 0) + stackedGap(viewportWidth)
+      );
+      const thirdExitPoint = pointAtY(thirdExit, segments.p4p5.direction, drawingHeight + 90);
       const firstImageBounds = imageBounds(firstImagePoints);
-      const secondImageBounds = imageBounds(secondImagePoints);
-      const thirdImageBounds = imageBounds(thirdImagePoints);
+      const secondImageBounds = imageBounds(second.points);
+      const thirdImageBounds = imageBounds(third.points);
 
       // Pinning the stage to the viewBox height keeps svg user units equal to page
       // pixels, so HTML anchored to line points needs no conversion.
@@ -436,7 +587,7 @@ export default function Home() {
       cutImage.setAttribute("height", String(firstImageBounds.height));
       secondCutPolygon.setAttribute(
         "points",
-        secondImagePoints.map((point) => `${point.x} ${point.y}`).join(" ")
+        second.points.map((point) => `${point.x} ${point.y}`).join(" ")
       );
       secondCutImage.setAttribute("x", String(secondImageBounds.x));
       secondCutImage.setAttribute("y", String(secondImageBounds.y));
@@ -444,18 +595,27 @@ export default function Home() {
       secondCutImage.setAttribute("height", String(secondImageBounds.height));
       thirdCutPolygon.setAttribute(
         "points",
-        thirdImagePoints.map((point) => `${point.x} ${point.y}`).join(" ")
+        third.points.map((point) => `${point.x} ${point.y}`).join(" ")
       );
       thirdCutImage.setAttribute("x", String(thirdImageBounds.x));
       thirdCutImage.setAttribute("y", String(thirdImageBounds.y));
       thirdCutImage.setAttribute("width", String(thirdImageBounds.width));
       thirdCutImage.setAttribute("height", String(thirdImageBounds.height));
-      positionSeries(seriesBlocks[0], firstTriangleBounds, viewportWidth);
-      positionSeries(seriesBlocks[1], secondTriangleBounds, viewportWidth);
-      positionSeries(seriesBlocks[2], thirdTriangleBounds, viewportWidth);
+      const path = [
+        p0,
+        p1,
+        p2,
+        p3,
+        p4,
+        ...secondWander,
+        ...second.points,
+        ...thirdWander,
+        ...third.points,
+        thirdExitPoint,
+      ];
       line.setAttribute(
         "d",
-        `M ${p0.x} ${p0.y} L ${p1.x} ${p1.y} L ${p2.x} ${p2.y} L ${p3.x} ${p3.y} L ${p4.x} ${p4.y} L ${p5.x} ${p5.y} L ${p6.x} ${p6.y} L ${p7.x} ${p7.y} L ${p8.x} ${p8.y} L ${secondLowerPoint.x} ${secondLowerPoint.y} L ${third.approach.x} ${third.approach.y} L ${third.tip.x} ${third.tip.y} L ${third.lower.x} ${third.lower.y} L ${thirdExitPoint.x} ${thirdExitPoint.y}`
+        path.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" ")
       );
     }
 
@@ -493,12 +653,7 @@ export default function Home() {
         </div>
       </section>
 
-      <nav className="nav" aria-label="Primary navigation">
-        <a href="#">FASHION WEEK</a>
-        <a href="#">MUSIC</a>
-        <a href="#">ON SET</a>
-        <a href="#">MOTORSPORT</a>
-      </nav>
+      <SiteNav className="nav" />
 
       <section className="series series--first" aria-label="Featured series">
         <h2>The Friction of&nbsp;Access</h2>

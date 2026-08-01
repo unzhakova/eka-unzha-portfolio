@@ -1,4 +1,6 @@
 import { useState } from "react";
+import SiteIdentity from "@/components/SiteIdentity";
+import SiteNav from "@/components/nav/SiteNav";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 
@@ -86,8 +88,12 @@ function PhotoSection({
 
 export default function About() {
   return (
-    <main className="min-h-screen bg-black pb-14 px-6 pt-16 mb-20 max-w-2xl mx-auto">
-      <div className="max-w-xl">
+    <>
+      <SiteIdentity />
+      <SiteNav className="site-nav--rail" />
+      <main className="min-h-screen bg-[#202020] px-[clamp(1.4rem,7vw,6rem)] pt-[clamp(7rem,18vh,12rem)]">
+      {/* Only the prose is measured — the photo sections below run full width. */}
+      <div className="max-w-[44rem]">
         <p className="!text-[20px] md:!text-[36px] tracking-widest text-white uppercase mb-8">About</p>
         <div className="space-y-4 text-white text-xs leading-relaxed">
           <p>
@@ -101,6 +107,15 @@ export default function About() {
           </p>
           <p>
             Worked with New Balance, Park Live Festival, Yasmine Hamdan, Dima Bilan, Lena Temnikova, IOWA, Ivan Dorn, Afisha Picnic, Bosco Fresh Festival, and Alexey Yagudin.
+          </p>
+          {/* Moved off the retired contact page: this is positioning, not a way
+              to reach her — the footer carries the contact itself. */}
+          <p>
+            Working out of São Paulo, shooting wherever the work is: concerts, racing
+            events, TV shows, fashion events, and backstage.
+          </p>
+          <p>
+            English and Russian. Portuguese in progress.
           </p>
         </div>
       </div>
@@ -126,5 +141,6 @@ export default function About() {
         folder="about_voice_backstage"
       />
     </main>
+    </>
   );
 }
