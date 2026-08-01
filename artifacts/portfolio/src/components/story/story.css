@@ -1,0 +1,357 @@
+/* Story pages — shared layout system.
+   Fonts, background and text colors follow docs/DESIGN_RULES.md.
+   Unlike the homepage, story pages are allowed to run to the viewport edge:
+   there is no 1280px composition lock here. */
+
+.story {
+  --story-side: clamp(18px, 4.7vw, 60px);
+  --story-gap: 20px;
+  --story-section-gap: 75px;
+  --story-grid: calc(100vw - 2 * var(--story-side));
+  --story-copy-width: 60ch;
+
+  background: var(--ground, #202020);
+  color: var(--story-text, #f2f2ef);
+  font-family: var(--font-display);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Pure white body text, where a story asks for maximum contrast */
+.story--bright {
+  --story-text: #fff;
+}
+
+.story img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.story-photo {
+  cursor: pointer;
+}
+
+/* Hero ------------------------------------------------------------------ */
+
+.story-hero {
+  align-items: center;
+  background-position: 50% 50%;
+  background-size: cover;
+  display: flex;
+  height: 100svh;
+  justify-content: center;
+  min-height: 620px;
+  position: relative;
+  text-align: center;
+}
+
+.story-hero__shade {
+  background: rgba(0, 0, 0, 0.36);
+  inset: 0;
+  position: absolute;
+}
+
+.story-hero__content {
+  position: relative;
+  width: var(--story-grid);
+  z-index: 1;
+}
+
+.story-hero__title {
+  font-size: clamp(3.6rem, 8.1vw, 6.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.story-hero__meta {
+  font-size: clamp(1rem, 1.56vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.55;
+  margin: 0.625rem 0 0;
+}
+
+/* Contained blocks ------------------------------------------------------ */
+
+.story-row,
+.story-single,
+.story-aside,
+.story-copy {
+  margin: var(--story-section-gap) auto;
+  width: var(--story-grid);
+}
+
+.story-hero + .story-row,
+.story-hero + .story-single {
+  margin-top: 30px;
+}
+
+/* Column count never changes with viewport width: a row composed as four stays
+   four everywhere, the photos just get smaller. Reflowing a row would either
+   leave an orphan on a second line or flatten the visual hierarchy that the
+   column count carries. */
+.story-row {
+  display: grid;
+  gap: var(--story-gap);
+}
+
+.story-row--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.story-row--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.story-row--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.story-row--five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Single contained photo, three widths relative to the grid */
+
+.story-single {
+  display: flex;
+  justify-content: center;
+}
+
+.story-single--xs img {
+  width: min(100%, 48vw);
+}
+
+.story-single--sm img {
+  width: min(100%, 64vw);
+}
+
+.story-single--md img {
+  width: min(100%, 80vw);
+}
+
+.story-single--lg img {
+  width: 100%;
+}
+
+/* Full-bleed ------------------------------------------------------------ */
+
+.story-full {
+  margin: var(--story-section-gap) 0;
+  width: 100vw;
+}
+
+/* Aspect ratios --------------------------------------------------------- */
+
+.story-ratio-landscape img {
+  aspect-ratio: 3 / 2;
+}
+
+.story-ratio-portrait img {
+  aspect-ratio: 2 / 3;
+}
+
+.story-ratio-banner img {
+  aspect-ratio: 2 / 1;
+}
+
+.story-ratio-panorama img {
+  aspect-ratio: 3 / 1;
+}
+
+/* Cover — full-bleed background image, optionally with copy over it ------ */
+
+.story-cover {
+  align-items: center;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+  position: relative;
+  width: 100vw;
+}
+
+.story-cover--screen {
+  height: min(720px, 70svh);
+  min-height: 460px;
+}
+
+.story-cover--tall {
+  height: min(1050px, 110svh);
+  min-height: 620px;
+}
+
+.story-cover--giant {
+  height: min(1700px, 160svh);
+  min-height: 900px;
+}
+
+.story-cover__shade {
+  background: rgba(0, 0, 0, 0.32);
+  inset: 0;
+  position: absolute;
+}
+
+.story-cover__copy {
+  margin: 0;
+  max-width: min(var(--story-copy-width), calc(100vw - 2 * var(--story-side)));
+  position: relative;
+  z-index: 1;
+}
+
+.story-cover__copy p {
+  font-family: var(--font-body);
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.story-cover__copy p + p {
+  margin-top: 1.5rem;
+}
+
+/* Running copy ---------------------------------------------------------- */
+
+.story-copy {
+  max-width: min(var(--story-copy-width), calc(100vw - 2 * var(--story-side)));
+  padding: 30px 0;
+  text-align: center;
+}
+
+.story-copy p {
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 1.7vw, 1.375rem);
+  font-weight: 300;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.story-copy p + p {
+  margin-top: 2rem;
+}
+
+.story-copy--final {
+  margin-bottom: 0;
+  padding-bottom: 75px;
+}
+
+/* Portrait next to landscape, unequal columns --------------------------- */
+
+.story-mixed {
+  display: grid;
+  gap: var(--story-gap);
+  grid-template-columns: minmax(0, 348fr) minmax(0, 780fr);
+  margin: var(--story-section-gap) auto;
+  width: var(--story-grid);
+}
+
+.story-mixed img:first-child {
+  aspect-ratio: 2 / 3;
+}
+
+.story-mixed img:last-child {
+  align-self: start;
+  aspect-ratio: 3 / 2;
+}
+
+/* Photo with a copy column running alongside it -------------------------- */
+
+.story-aside {
+  align-items: center;
+  display: grid;
+  gap: var(--story-gap);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+}
+
+.story-aside__copy {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.65;
+  text-transform: uppercase;
+}
+
+.story-aside__copy p {
+  margin: 0 0 1.3rem;
+}
+
+.story-aside__copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* Quote ----------------------------------------------------------------- */
+
+.story-quote {
+  margin: var(--story-section-gap) auto;
+  width: min(var(--story-grid), 60rem);
+}
+
+.story-quote blockquote {
+  margin: 0;
+  padding-left: 2.5rem;
+  position: relative;
+}
+
+.story-quote p {
+  font-family: var(--font-body);
+  font-size: clamp(1.4rem, 2.3vw, 1.875rem);
+  font-weight: 300;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.story-quote__mark {
+  font-size: 4rem;
+  font-weight: 700;
+  left: 0;
+  line-height: 1;
+  position: absolute;
+  top: -0.15em;
+}
+
+/* Responsive ------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+  .story {
+    --story-gap: 16px;
+    --story-section-gap: 52px;
+  }
+
+  .story-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .story {
+    --story-gap: 14px;
+    --story-section-gap: 38px;
+    --story-side: 18px;
+  }
+
+  .story-hero {
+    min-height: 560px;
+  }
+
+  .story-single--xs img,
+  .story-single--sm img,
+  .story-single--md img {
+    width: 100%;
+  }
+
+  .story-copy {
+    padding: 12px 0;
+    text-align: left;
+  }
+
+  .story-quote blockquote {
+    padding-left: 2rem;
+  }
+}
