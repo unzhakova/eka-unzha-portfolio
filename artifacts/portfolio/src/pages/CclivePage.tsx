@@ -149,7 +149,7 @@ export default function CclivePage() {
             transform: "translateX(-50%)",
             width: "90%",
             textAlign: "center",
-            fontFamily: "'Archivo Narrow', sans-serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: "clamp(48px, 8vw, 104px)",
             fontWeight: 500,
             lineHeight: 1.23,
@@ -169,7 +169,7 @@ export default function CclivePage() {
             transform: "translateX(-50%)",
             width: "55%",
             textAlign: "center",
-            fontFamily: "'Archivo Narrow', sans-serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: "clamp(14px, 1.6vw, 20px)",
             fontWeight: 300,
             lineHeight: 1.55,
@@ -217,7 +217,7 @@ export default function CclivePage() {
         <div style={{ maxWidth: 290 }}>
           <p
             style={{
-              fontFamily: "'Archivo Narrow', sans-serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: 14,
               fontWeight: 500,
               lineHeight: "23px",
@@ -233,7 +233,7 @@ export default function CclivePage() {
           </p>
           <p
             style={{
-              fontFamily: "'Archivo Narrow', sans-serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: 14,
               fontWeight: 500,
               lineHeight: "23px",
@@ -311,7 +311,7 @@ export default function CclivePage() {
       >
         <p
           style={{
-            fontFamily: "'Manrope', sans-serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 18,
             fontWeight: 500,
             lineHeight: "27.9px",
@@ -495,7 +495,7 @@ export default function CclivePage() {
             left: 50,
             top: 470,
             width: 472,
-            fontFamily: "'Manrope', sans-serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 20,
             fontWeight: 500,
             lineHeight: "31px",
@@ -784,7 +784,7 @@ export default function CclivePage() {
             left: 50,
             bottom: 68,
             width: 240,
-            fontFamily: "'Manrope', sans-serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 16,
             fontWeight: 500,
             lineHeight: "21px",

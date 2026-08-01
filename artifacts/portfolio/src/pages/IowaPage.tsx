@@ -117,7 +117,7 @@ export default function IowaPage() {
         <div style={{ position: "relative", zIndex: 1, width: GRID }}>
           <h1
             style={{
-              fontFamily: "'Archivo Narrow', sans-serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: "clamp(58px, 8.125vw, 104px)",
               fontWeight: 500,
               lineHeight: 1.23,
@@ -129,7 +129,7 @@ export default function IowaPage() {
           </h1>
           <p
             style={{
-              fontFamily: "'Archivo Narrow', sans-serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: "clamp(16px, 1.5625vw, 20px)",
               fontWeight: 300,
               lineHeight: 1.55,

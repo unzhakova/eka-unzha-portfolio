@@ -81,7 +81,7 @@ export default function ObedvePage() {
         <div style={{ paddingBottom: 25 }}>
           <h1
             style={{
-              fontFamily: "'Archivo Narrow', sans-serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: "clamp(48px, 6vw, 72px)",
               fontWeight: 100,
               letterSpacing: "0.05em",
@@ -99,7 +99,7 @@ export default function ObedvePage() {
             bottom: 68,
             left: 40,
             right: 40,
-            fontFamily: "'Archivo Narrow', sans-serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 16,
             fontWeight: 300,
             lineHeight: 1.55,
@@ -143,7 +143,7 @@ export default function ObedvePage() {
       >
         <p
           style={{
-            fontFamily: "'Manrope', sans-serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 22,
             fontWeight: 300,
             lineHeight: "32px",
@@ -276,7 +276,7 @@ export default function ObedvePage() {
         <div style={{ margin: "0 auto", maxWidth: 520, width: "calc(100vw - 80px)" }}>
           <p
             style={{
-              fontFamily: "'Manrope', sans-serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: 26,
               fontWeight: 400,
               lineHeight: 1.55,
@@ -334,7 +334,7 @@ export default function ObedvePage() {
         <blockquote style={{ margin: 0, maxWidth: 860, position: "relative", width: "68vw" }}>
           <span
             style={{
-              fontFamily: "Arial, sans-serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: 64,
               fontWeight: 700,
               position: "absolute",
@@ -347,7 +347,7 @@ export default function ObedvePage() {
           </span>
           <p
             style={{
-              fontFamily: "'Manrope', sans-serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: 30,
               fontWeight: 300,
               lineHeight: 1.55,
@@ -523,7 +523,7 @@ export default function ObedvePage() {
       >
         <p
           style={{
-            fontFamily: "'Manrope', sans-serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 22,
             fontWeight: 300,
             lineHeight: "32px",
@@ -538,7 +538,7 @@ export default function ObedvePage() {
         </p>
         <p
           style={{
-            fontFamily: "'Manrope', sans-serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 22,
             fontWeight: 300,
             lineHeight: "32px",

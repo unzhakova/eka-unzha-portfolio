@@ -36,9 +36,12 @@
   --muted-foreground: 0 0% 50%;
   --primary: 0 0% 93%;
   --primary-foreground: 0 0% 4%;
-  --app-font-sans: 'Archivo Narrow', sans-serif;
+  --app-font-sans: 'Space Grotesk', sans-serif;
   --app-font-mono: Menlo, monospace;
   --radius: 0rem;
+  --font-display: "Space Grotesk", Arial, Helvetica, sans-serif;
+  --font-body: "Space Grotesk", Arial, Helvetica, sans-serif;
+  --font-note: "Nothing You Could Do", "Segoe Print", cursive;
 }
 
 @layer base {
@@ -58,7 +61,7 @@
 p {
   color: white;
   font-weight: 300;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-body);
 }
 
 /* Triangle cells on home page */
