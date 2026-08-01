@@ -1,0 +1,209 @@
+import { useState } from "react";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
+import "./story.css";
+
+export type Ratio = "landscape" | "portrait" | "banner" | "panorama";
+
+export type StoryBlock =
+  | { kind: "row"; cols: 2 | 3 | 4 | 5; ratio: Ratio; photos: string[] }
+  | { kind: "single"; size: "xs" | "sm" | "md" | "lg"; ratio?: Ratio; photo: string }
+  | { kind: "full"; ratio?: Ratio; photo: string }
+  | { kind: "mixed"; photos: [string, string] }
+  | { kind: "aside"; photo: string; ratio?: Ratio; text: string[] }
+  | {
+      kind: "cover";
+      height: "screen" | "tall" | "giant";
+      image: string;
+      copy?: string[];
+      label?: string;
+    }
+  | { kind: "copy"; text: string[]; final?: boolean }
+  | { kind: "quote"; lines: string[] };
+
+interface StoryPageProps {
+  title: string;
+  meta: string;
+  /** Directory under /photos that holds this story's images. */
+  base: string;
+  heroImage?: string;
+  /** Pure white body text instead of the default off-white. */
+  bright?: boolean;
+  blocks: StoryBlock[];
+}
+
+function ratioClass(ratio?: Ratio) {
+  return ratio ? `story-ratio-${ratio}` : "";
+}
+
+/** Every clickable photo, in document order — the lightbox slide order.
+ *  Cover backgrounds are decorative and stay out of it. */
+function collectPhotos(blocks: StoryBlock[]): string[] {
+  return blocks.flatMap((block) => {
+    switch (block.kind) {
+      case "row":
+      case "mixed":
+        return block.photos;
+      case "single":
+      case "full":
+      case "aside":
+        return [block.photo];
+      default:
+        return [];
+    }
+  });
+}
+
+export default function StoryPage({
+  title,
+  meta,
+  base,
+  heroImage,
+  bright,
+  blocks,
+}: StoryPageProps) {
+  const [openAt, setOpenAt] = useState(-1);
+
+  const url = (file: string) => `/photos/${base}/${file}`;
+  const photos = collectPhotos(blocks);
+  const indexOf = (file: string) => photos.indexOf(file);
+
+  const photo = (file: string, key?: string | number) => (
+    <img
+      key={key ?? file}
+      className="story-photo"
+      src={url(file)}
+      alt=""
+      loading="lazy"
+      onClick={() => setOpenAt(indexOf(file))}
+    />
+  );
+
+  return (
+    <div className={bright ? "story story--bright" : "story"}>
+      <section
+        className="story-hero"
+        aria-label={title}
+        style={heroImage ? { backgroundImage: `url(${url(heroImage)})` } : undefined}
+      >
+        {heroImage && <div className="story-hero__shade" />}
+        <div className="story-hero__content">
+          <h1 className="story-hero__title">{title}</h1>
+          <p className="story-hero__meta">{meta}</p>
+        </div>
+      </section>
+
+      {blocks.map((block, i) => {
+        switch (block.kind) {
+          case "row":
+            return (
+              <section
+                key={i}
+                className={`story-row story-row--${
+                  { 2: "two", 3: "three", 4: "four", 5: "five" }[block.cols]
+                } ${ratioClass(block.ratio)}`}
+              >
+                {block.photos.map((file) => photo(file))}
+              </section>
+            );
+
+          case "mixed":
+            return (
+              <section key={i} className="story-mixed">
+                {block.photos.map((file) => photo(file))}
+              </section>
+            );
+
+          case "single":
+            return (
+              <section
+                key={i}
+                className={`story-single story-single--${block.size} ${ratioClass(block.ratio)}`}
+              >
+                {photo(block.photo)}
+              </section>
+            );
+
+          case "full":
+            return (
+              <section key={i} className={`story-full ${ratioClass(block.ratio)}`}>
+                {photo(block.photo)}
+              </section>
+            );
+
+          case "aside":
+            return (
+              <section key={i} className={`story-aside ${ratioClass(block.ratio)}`}>
+                {photo(block.photo)}
+                <div className="story-aside__copy">
+                  {block.text.map((line, j) => (
+                    <p key={j}>{line}</p>
+                  ))}
+                </div>
+              </section>
+            );
+
+          case "cover":
+            return (
+              <section
+                key={i}
+                className={`story-cover story-cover--${block.height}`}
+                aria-label={block.label}
+                style={{ backgroundImage: `url(${url(block.image)})` }}
+              >
+                {block.copy && (
+                  <>
+                    <div className="story-cover__shade" />
+                    <div className="story-cover__copy">
+                      {block.copy.map((line, j) => (
+                        <p key={j}>{line}</p>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </section>
+            );
+
+          case "copy":
+            return (
+              <section
+                key={i}
+                className={block.final ? "story-copy story-copy--final" : "story-copy"}
+              >
+                {block.text.map((line, j) => (
+                  <p key={j}>{line}</p>
+                ))}
+              </section>
+            );
+
+          case "quote":
+            return (
+              <section key={i} className="story-quote">
+                <blockquote>
+                  <span className="story-quote__mark">&ldquo;</span>
+                  <p>
+                    {block.lines.map((line, j) => (
+                      <span key={j}>
+                        {line}
+                        {j < block.lines.length - 1 && <br />}
+                      </span>
+                    ))}
+                  </p>
+                </blockquote>
+              </section>
+            );
+        }
+      })}
+
+      <Lightbox
+        open={openAt >= 0}
+        index={openAt}
+        close={() => setOpenAt(-1)}
+        slides={photos.map((file) => ({ src: url(file) }))}
+        styles={{ container: { backgroundColor: "rgba(0,0,0,0.95)" } }}
+        controller={{ closeOnBackdropClick: true, closeOnPullDown: true }}
+        render={{ buttonPrev: () => null, buttonNext: () => null, buttonClose: () => null }}
+      />
+    </div>
+  );
+}
