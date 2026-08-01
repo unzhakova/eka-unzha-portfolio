@@ -1,6 +1,16 @@
 import { useEffect } from "react";
 import "./home-stage.css";
 
+type Point = { x: number; y: number };
+
+type SeriesBlock = {
+  element: HTMLElement | null;
+  xVar: string;
+  yVar: string;
+  side: string;
+  verticalAlign?: string;
+};
+
 export default function Home() {
   useEffect(() => {
     const svg = document.querySelector(".drawing") as SVGSVGElement | null;
@@ -9,7 +19,9 @@ export default function Home() {
     const secondCutImage = document.querySelector("#second-cut-image") as SVGImageElement | null;
     const cutPolygon = document.querySelector("#image-cut-polygon") as SVGPolygonElement | null;
     const secondCutPolygon = document.querySelector("#second-image-cut-polygon") as SVGPolygonElement | null;
-    const seriesBlocks = [
+    const thirdCutImage = document.querySelector("#third-cut-image") as SVGImageElement | null;
+    const thirdCutPolygon = document.querySelector("#third-image-cut-polygon") as SVGPolygonElement | null;
+    const seriesBlocks: SeriesBlock[] = [
       {
         element: document.querySelector(".series--first") as HTMLElement | null,
         xVar: "--series-first-x",
@@ -21,6 +33,15 @@ export default function Home() {
         xVar: "--series-second-x",
         yVar: "--series-second-y",
         side: "before",
+      },
+      {
+        element: document.querySelector(".series--third") as HTMLElement | null,
+        xVar: "--series-third-x",
+        yVar: "--series-third-y",
+        side: "after",
+        // Sits below its triangle rather than centred on it, so the block reads as
+        // the next item in the column instead of a label beside the shape.
+        verticalAlign: "below",
       },
     ];
 
@@ -38,6 +59,10 @@ export default function Home() {
       p9: { x: 735, y: 1044 },
     };
 
+    // How much blunter each triangle tip is than the source drawing, in degrees.
+    // Both work by swinging the descending edge down, so the line below moves too.
+    const apexWidening = { first: 10, second: 10 };
+    const secondLowerAngle = 18 + apexWidening.second;
     const referenceViewport = { width: 786, height: 1536 };
     const sceneMaxWidth = 1280;
     const pointRanges = {
@@ -84,8 +109,18 @@ export default function Home() {
       };
     }
 
-    function translateX(point: { x: number; y: number }, value: number) {
-      return { x: point.x + value, y: point.y };
+    function rotateByDegrees(vector: Point, degrees: number) {
+      const radians = (degrees * Math.PI) / 180;
+      const cos = Math.cos(radians);
+      const sin = Math.sin(radians);
+      return {
+        x: vector.x * cos - vector.y * sin,
+        y: vector.x * sin + vector.y * cos,
+      };
+    }
+
+    function translate(point: Point, dx: number, dy: number) {
+      return { x: point.x + dx, y: point.y + dy };
     }
 
     function pointAtX(origin: { x: number; y: number }, direction: { x: number; y: number }, x: number) {
@@ -122,14 +157,20 @@ export default function Home() {
       p8p9: segment("p8", "p9"),
     };
 
+    // The first tip opens by swinging p3 -> p4 further down; the upper edge of that
+    // triangle sits on p2 -> p3 and must stay put, so only this one segment rotates.
+    segments.p3p4.direction = rotateByDegrees(segments.p3p4.direction, apexWidening.first);
+
     const imageTopRatio = distance(source.p2, source.imageTop) / distance(source.p2, source.p3);
 
     function triangleLeftInset(viewportWidth: number) {
+      // Must stay well under the text inset, otherwise the tip reads as part of the
+      // same margin column instead of breaking out of it.
       if (viewportWidth <= 480) {
-        return 12;
+        return 6;
       }
       if (viewportWidth <= 820) {
-        return 18;
+        return 8;
       }
       return Math.max(28, viewportWidth * 0.022);
     }
@@ -142,7 +183,41 @@ export default function Home() {
       return Math.max(0, (viewportWidth - sceneMaxWidth) / 2);
     }
 
-    function buildGeometry(viewportWidth: number, viewportHeight: number, drawingHeight: number, offsetX = 0) {
+    function identityBottom() {
+      const identity = document.querySelector(".identity") as HTMLElement | null;
+      if (!identity) {
+        return 0;
+      }
+      return identity.offsetTop + identity.offsetHeight;
+    }
+
+    function navApexGap(viewportWidth: number) {
+      return Math.min(sceneWidth(viewportWidth) * 0.22, 200);
+    }
+
+    function positionNav(apex: Point, viewportWidth: number) {
+      const nav = document.querySelector(".nav") as HTMLElement | null;
+      if (!nav) {
+        return;
+      }
+      const padding = safePadding(viewportWidth);
+      const maxX = viewportWidth - nav.offsetWidth - padding;
+      const x = clamp(apex.x + navApexGap(viewportWidth), padding, Math.max(padding, maxX));
+      document.documentElement.style.setProperty("--nav-anchor-x", `${x}px`);
+      document.documentElement.style.setProperty("--nav-anchor-y", `${apex.y}px`);
+    }
+
+    function apexClearance(viewportWidth: number) {
+      return viewportWidth <= 820 ? 36 : 50;
+    }
+
+    function buildGeometry(
+      viewportWidth: number,
+      viewportHeight: number,
+      drawingHeight: number,
+      offsetX = 0,
+      minApexY = 0
+    ) {
       const scale = clamp(viewportWidth / referenceViewport.width, 0.78, 1.16);
       const edgeInset = triangleLeftInset(viewportWidth);
       const p1 = {
@@ -176,7 +251,10 @@ export default function Home() {
         (drawingHeight + 90 - p9.y) / segments.p8p9.direction.y
       );
       const p10 = add(p9, multiply(segments.p8p9.direction, p10Length));
-      const offsetPoint = (point: { x: number; y: number }) => translateX(point, offsetX);
+      // Keep the upper apex below the header text: shift the whole chain down by the
+      // shortfall so every segment angle stays intact and the line never breaks.
+      const offsetY = Math.max(0, minApexY - p2.y);
+      const offsetPoint = (point: Point) => translate(point, offsetX, offsetY);
 
       return {
         p0: offsetPoint(p0),
@@ -224,7 +302,7 @@ export default function Home() {
     }
 
     function positionSeries(
-      seriesBlock: { element: HTMLElement | null; xVar: string; yVar: string; side: string },
+      seriesBlock: SeriesBlock,
       bounds: { x: number; y: number; width: number; height: number },
       viewportWidth: number
     ) {
@@ -240,7 +318,10 @@ export default function Home() {
           ? bounds.x - elementWidth - seriesGap(viewportWidth)
           : bounds.x + bounds.width + seriesGap(viewportWidth);
       const x = clamp(naturalX, minX, maxX);
-      const y = bounds.y + bounds.height / 2;
+      const y =
+        seriesBlock.verticalAlign === "below"
+          ? bounds.y + bounds.height + seriesGap(viewportWidth)
+          : bounds.y + bounds.height / 2;
       document.documentElement.style.setProperty(seriesBlock.xVar, `${x}px`);
       document.documentElement.style.setProperty(seriesBlock.yVar, `${y}px`);
     }
@@ -255,24 +336,54 @@ export default function Home() {
       const run = activeWidth * runRatio;
       const minX = sceneOffset(viewportWidth) + triangleLeftInset(activeWidth);
       const x = Math.max(minX, apex.x - run);
-      const lowerAngle = (18 * Math.PI) / 180;
+      const lowerAngle = (secondLowerAngle * Math.PI) / 180;
       return {
         x,
         y: apex.y + (apex.x - x) * Math.tan(lowerAngle),
       };
     }
 
+    // A copy of the first triangle's motif — approach, tip at the left edge, climb
+    // back to the right — restarted from wherever the second triangle leaves off.
+    function thirdMotif(entry: Point, viewportWidth: number) {
+      const activeWidth = sceneWidth(viewportWidth);
+      const offsetX = sceneOffset(viewportWidth);
+      const approach = add(entry, multiply(segments.p8p9.direction, activeWidth * 0.18));
+      const tip = pointAtX(
+        approach,
+        segments.p2p3.direction,
+        offsetX + triangleLeftInset(activeWidth)
+      );
+      const imageTop = add(
+        approach,
+        multiply(segments.p2p3.direction, distance(approach, tip) * imageTopRatio)
+      );
+      const lower = pointAtX(tip, segments.p3p4.direction, offsetX + activeWidth * 0.55);
+      return { approach, tip, imageTop, lower };
+    }
+
     function draw() {
-      if (!svg || !line || !cutImage || !secondCutImage || !cutPolygon || !secondCutPolygon) return;
+      if (
+        !svg ||
+        !line ||
+        !cutImage ||
+        !secondCutImage ||
+        !thirdCutImage ||
+        !cutPolygon ||
+        !secondCutPolygon ||
+        !thirdCutPolygon
+      )
+        return;
 
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
-      const drawingHeight = Math.max(viewportHeight * 1.82, viewportHeight + 720);
+      const baseHeight = Math.max(viewportHeight * 2.25, viewportHeight + 1000);
       const lineGeometry = buildGeometry(
         sceneWidth(viewportWidth),
         viewportHeight,
-        drawingHeight,
-        sceneOffset(viewportWidth)
+        baseHeight,
+        sceneOffset(viewportWidth),
+        identityBottom() + apexClearance(viewportWidth)
       );
       const { p0, p1, p2, p3, p4, p5, p6, p7, p8 } = lineGeometry;
       const triangleGrowth = clamp((viewportWidth - sceneMaxWidth) / (sceneMaxWidth * 0.5), 0, 1);
@@ -287,17 +398,29 @@ export default function Home() {
         )
       );
       const secondLowerPoint = secondTriangleLowerPoint(lineGeometry.p8, viewportWidth, triangleGrowth);
-      const secondExitPoint = pointAtY(secondLowerPoint, segments.p8p9.direction, drawingHeight + 90);
       const secondImagePoints = [lineGeometry.p8, secondTopInset, secondLowerPoint];
+      const third = thirdMotif(secondLowerPoint, viewportWidth);
+      // Motif lengths scale with width while baseHeight scales with height, so on wide
+      // short viewports the last triangle outruns the canvas. Let the geometry set the
+      // height instead, otherwise the exit point lands above its own start and the
+      // closing segment doubles back upwards.
+      const drawingHeight = Math.max(baseHeight, third.lower.y + viewportHeight * 0.34);
+      const thirdExitPoint = pointAtY(third.lower, segments.p4p5.direction, drawingHeight + 90);
+      const thirdImagePoints = [third.tip, third.imageTop, third.lower];
       const firstTriangleBounds = pointBounds(firstImagePoints);
       const secondTriangleBounds = pointBounds(secondImagePoints);
+      const thirdTriangleBounds = pointBounds(thirdImagePoints);
       const firstImageBounds = imageBounds(firstImagePoints);
       const secondImageBounds = imageBounds(secondImagePoints);
+      const thirdImageBounds = imageBounds(thirdImagePoints);
 
-      document.documentElement.style.setProperty("--nav-anchor-y", `${p1.y}px`);
+      // Pinning the stage to the viewBox height keeps svg user units equal to page
+      // pixels, so HTML anchored to line points needs no conversion.
+      document.documentElement.style.setProperty("--stage-height", `${drawingHeight}px`);
       svg.setAttribute("viewBox", `0 0 ${viewportWidth} ${drawingHeight}`);
       svg.setAttribute("width", String(viewportWidth));
       svg.setAttribute("height", String(drawingHeight));
+      positionNav(p1, viewportWidth);
       cutPolygon.setAttribute(
         "points",
         firstImagePoints.map((point) => `${point.x} ${point.y}`).join(" ")
@@ -314,18 +437,42 @@ export default function Home() {
       secondCutImage.setAttribute("y", String(secondImageBounds.y));
       secondCutImage.setAttribute("width", String(secondImageBounds.width));
       secondCutImage.setAttribute("height", String(secondImageBounds.height));
+      thirdCutPolygon.setAttribute(
+        "points",
+        thirdImagePoints.map((point) => `${point.x} ${point.y}`).join(" ")
+      );
+      thirdCutImage.setAttribute("x", String(thirdImageBounds.x));
+      thirdCutImage.setAttribute("y", String(thirdImageBounds.y));
+      thirdCutImage.setAttribute("width", String(thirdImageBounds.width));
+      thirdCutImage.setAttribute("height", String(thirdImageBounds.height));
       positionSeries(seriesBlocks[0], firstTriangleBounds, viewportWidth);
       positionSeries(seriesBlocks[1], secondTriangleBounds, viewportWidth);
+      positionSeries(seriesBlocks[2], thirdTriangleBounds, viewportWidth);
       line.setAttribute(
         "d",
-        `M ${p0.x} ${p0.y} L ${p1.x} ${p1.y} L ${p2.x} ${p2.y} L ${p3.x} ${p3.y} L ${p4.x} ${p4.y} L ${p5.x} ${p5.y} L ${p6.x} ${p6.y} L ${p7.x} ${p7.y} L ${p8.x} ${p8.y} L ${secondLowerPoint.x} ${secondLowerPoint.y} L ${secondExitPoint.x} ${secondExitPoint.y}`
+        `M ${p0.x} ${p0.y} L ${p1.x} ${p1.y} L ${p2.x} ${p2.y} L ${p3.x} ${p3.y} L ${p4.x} ${p4.y} L ${p5.x} ${p5.y} L ${p6.x} ${p6.y} L ${p7.x} ${p7.y} L ${p8.x} ${p8.y} L ${secondLowerPoint.x} ${secondLowerPoint.y} L ${third.approach.x} ${third.approach.y} L ${third.tip.x} ${third.tip.y} L ${third.lower.x} ${third.lower.y} L ${thirdExitPoint.x} ${thirdExitPoint.y}`
       );
     }
 
     draw();
     window.addEventListener("resize", draw);
+    // The first pass runs before the layout width settles and before the webfonts
+    // swap in, and the geometry is measured off both. Redraw once each is final.
+    window.addEventListener("load", draw);
+
+    if (document.fonts) {
+      document.fonts.ready.then(draw);
+    }
+
+    const identity = document.querySelector(".identity");
+    const observer =
+      typeof ResizeObserver !== "undefined" && identity ? new ResizeObserver(() => draw()) : null;
+    observer?.observe(identity!);
+
     return () => {
       window.removeEventListener("resize", draw);
+      window.removeEventListener("load", draw);
+      observer?.disconnect();
     };
   }, []);
 
@@ -360,6 +507,12 @@ export default function Home() {
         <p className="series-note">Silence, distance, and the pressure of light.</p>
       </section>
 
+      <section className="series series--third" aria-label="Third featured series">
+        <h2>The Drift</h2>
+        <p className="series-description">A slower pass through the same night, kept at the edge of the frame.</p>
+        <p className="series-note">What the room forgets once the lights go down.</p>
+      </section>
+
       <p className="folio">Index / selected sequence</p>
 
       <svg className="drawing" aria-hidden="true">
@@ -379,6 +532,9 @@ export default function Home() {
           <clipPath id="second-image-cut" clipPathUnits="userSpaceOnUse">
             <polygon id="second-image-cut-polygon" />
           </clipPath>
+          <clipPath id="third-image-cut" clipPathUnits="userSpaceOnUse">
+            <polygon id="third-image-cut-polygon" />
+          </clipPath>
         </defs>
 
         <image
@@ -393,6 +549,13 @@ export default function Home() {
           href="/placeholder-2.jpg"
           preserveAspectRatio="xMidYMid slice"
           clipPath="url(#second-image-cut)"
+          className="cut-image"
+        />
+        <image
+          id="third-cut-image"
+          href="/placeholder-1.jpg"
+          preserveAspectRatio="xMidYMid slice"
+          clipPath="url(#third-image-cut)"
           className="cut-image"
         />
 

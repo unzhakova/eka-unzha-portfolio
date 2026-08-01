@@ -25,7 +25,7 @@
 .stage {
   position: relative;
   width: 100vw;
-  min-height: 182svh;
+  min-height: var(--stage-height, 225svh);
   overflow: visible;
   background: var(--ground);
 }
@@ -79,7 +79,7 @@
 
 .nav {
   top: var(--nav-anchor-y, 27vh);
-  right: calc(var(--scene-offset) + min(35vw, 448px));
+  left: var(--nav-anchor-x, calc(var(--scene-offset) + min(58vw, 742px)));
   display: flex;
   flex-direction: row;
   gap: 0.12rem;
@@ -106,15 +106,27 @@
 }
 
 .series--first {
+  /* Every size in this block is scaled to 10/12 of the shared scale. */
+  --type-series-title: clamp(1.83rem, min(3.5vw, 2.8rem), 3.33rem);
+  --type-body: clamp(0.65rem, 0.72vw, 0.79rem);
   top: var(--series-first-y, 49vh);
   left: var(--series-first-x, calc(var(--scene-offset) + min(56vw, 716.8px)));
   transform: translateY(-50%);
+}
+
+.series--first .series-note {
+  font-size: clamp(0.6rem, 0.65vw, 0.72rem);
 }
 
 .series--second {
   top: var(--series-second-y, 118vh);
   left: var(--series-second-x, calc(var(--scene-offset) + min(12vw, 153.6px)));
   transform: translateY(-50%);
+}
+
+.series--third {
+  top: var(--series-third-y, 190vh);
+  left: var(--series-third-x, calc(var(--scene-offset) + min(56vw, 716.8px)));
 }
 
 .series h2 {
@@ -212,7 +224,7 @@
   }
 
   .nav {
-    right: 29vw;
+    left: var(--nav-anchor-x, 62vw);
     gap: 0.1rem;
   }
 
@@ -232,6 +244,11 @@
   .series--second {
     top: var(--series-second-y, 116vh);
     left: var(--series-second-x, 7vw);
+  }
+
+  .series--third {
+    top: var(--series-third-y, 190vh);
+    left: var(--series-third-x, clamp(50vw, 56vw, 60vw));
   }
 
   .series p:not(.series-meta):not(.series-note) {
@@ -271,5 +288,10 @@
   .series--second {
     top: var(--series-second-y, 116vh);
     left: var(--series-second-x, 6vw);
+  }
+
+  .series--third {
+    top: var(--series-third-y, 190vh);
+    left: var(--series-third-x, clamp(50vw, 56vw, 60vw));
   }
 }
