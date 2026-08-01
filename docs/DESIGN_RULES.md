@@ -16,6 +16,10 @@ Internal reference. Not shipped. Do not deviate from these without an intentiona
 
 ## 2. Scene Width & Desktop Behavior
 
+**Scope: homepage only.** The 1280px lock belongs to the avant-garde scene, where
+the line, the triangles and the caption blocks are all positioned from the same
+scene box. Inner pages are not bound by it and may use their own widths.
+
 - Max composition width: `--scene-max: 1280px`
 - Scene offset: `--scene-offset: max(0px, calc((100vw - 1280px) / 2))`
 - In JS: `sceneWidth = Math.min(viewportWidth, 1280)` / `sceneOffset = Math.max(0, (viewportWidth - 1280) / 2)`
@@ -42,6 +46,10 @@ CSS variables:
 
 ## 4. Typography Scale
 
+**Scope: homepage only.** These sizes are tuned to the avant-garde scene, where text
+sits against the line and the triangles. Story pages set their own scale — long-form
+copy at a 60ch measure needs a larger body size than this.
+
 **Site title**
 ```css
 font-size: clamp(4.8rem, min(7vw, 5.6rem), 8.2rem);
@@ -57,7 +65,6 @@ font-size: clamp(2.2rem, min(4.2vw, 3.36rem), 4rem);
 font-weight: 500;
 line-height: 0.76;
 text-transform: uppercase;
-white-space: nowrap;
 ```
 
 **Body / description**
@@ -94,7 +101,6 @@ font-family: var(--font-note);
 font-size: clamp(0.72rem, 0.78vw, 0.86rem);
 font-weight: 400;
 line-height: 1.05;
-max-width: 12.6rem;        /* 9.6rem on mobile/tablet */
 transform: rotate(-2deg);
 text-transform: none;
 ```
@@ -121,18 +127,22 @@ text-transform: none;
 - Line path must render **after** images inside the SVG (keeps line visually above photos)
 - First triangle points: `[lineGeometry.p3, firstImageTop, lineGeometry.p4]`
 - Second triangle points: `[lineGeometry.p8, secondTopInset, secondLowerPoint]`
-- Second triangle lower edge angle: **18deg** to horizontal
+- Third triangle points: `[third.tip, third.imageTop, third.lower]` — a copy of the
+  first triangle's motif, restarted from where the second one leaves off
+- Tip angles are widened from the source drawing by `apexWidening`, currently 10deg
+  for both the first and the second tip. Each opens by swinging its descending edge
+  down, so the line below the tip moves with it
+- Second triangle lower edge angle: **28deg** to horizontal (18deg source + 10deg
+  widening) — derived from `apexWidening.second`, not set independently
 
 ---
 
 ## 8. Text Positioning Relative to Triangles
 
 - Series text positioned from triangle bounds in JS
-- Vertical: `y = bounds.y + bounds.height / 2` with `transform: translateY(-50%)`
 - Horizontal gap: `18px` (≤820px viewport) / `28px` (>820px viewport)
 - Safe viewport padding: `20px` (≤820px) / `48px` (>820px)
 - Text may overlap photo only when viewport is too narrow for natural placement
-- No separate "intentional overlap" mobile logic
 - Rule: `x = clamp(naturalX, minX, maxX)`
 
 ---
@@ -149,19 +159,7 @@ Inside the SVG: images come before the path (line stays above photo).
 
 ---
 
-## 10. Navigation Rule
-
-Do not mix categories, projects, and utility links in one primary menu level.
-
-- **Categories**: Fashion Week, Music, Motorsport, etc.
-- **Projects**: The Voice, The Edge, etc.
-- **Utility**: About, Contact, All Series
-
-If the top/right menu becomes category navigation, About and Contact move to a secondary location or footer — they do not disappear.
-
----
-
-## 11. Homepage Structure
+## 10. Homepage Structure
 
 Intended order:
 1. Intro identity block
@@ -169,19 +167,79 @@ Intended order:
 3. *(Later)* Category triangle structure
 4. Footer with contact and utility links
 
-Contact must also be reachable before the footer through a secondary link or utility element.
-
 ---
 
-## 12. Do Not Change Casually
+## 11. Do Not Change Casually
 
 These require an intentional redesign decision to touch:
 
 - `#202020` background
-- `1280px` scene lock
+- `1280px` scene lock — homepage only, see §2
 - Space Grotesk as main font
 - Nothing You Could Do as note font
 - SVG line generated through point/angle logic
 - Triangle captions positioned from triangle bounds
 - Section titles allowed to stay close to or overlap photo geometry when constrained
 - Line rendered above photo
+- Story row column counts (see §14)
+
+---
+
+## 12. Story Pages — Width
+
+Story pages (`/stories/*`) are **not** subject to the 1280px scene lock from §2 —
+that rule governs the homepage composition only.
+
+- Side gutter: `--story-side: clamp(18px, 4.7vw, 60px)`
+- Contained width: `--story-grid: calc(100vw - 2 * var(--story-side))` — grows with
+  the viewport, no upper cap
+- Full-bleed blocks run to `100vw` with no gutter
+- Reading measure is capped separately: `--story-copy-width: 60ch`. Text never runs
+  to the full grid width
+- `overflow-x: hidden` on the story root, same as §1
+
+---
+
+## 13. Story Page Block Vocabulary
+
+Every story page is composed from this closed set. Do not introduce a new block type
+to solve a one-off layout — reuse an existing one, or change the set deliberately.
+
+| Block | Purpose |
+|---|---|
+| `hero` | Full-screen opener: title, place and date, optional background photo |
+| `row` | 2–5 photos across, one aspect ratio for the row |
+| `single` | One contained photo, four widths: `xs`, `sm`, `md`, `lg` |
+| `full` | One photo bleeding to both edges |
+| `mixed` | Portrait beside landscape, deliberately unequal columns |
+| `cover` | Full-bleed background photo, three heights, optional copy over it |
+| `copy` | Running story text, centered, capped at reading measure |
+| `quote` | Pulled quote with a quote mark |
+| `aside` | Photo with a narrow copy column running beside it |
+
+Aspect ratios are named, not numeric: landscape `3/2`, portrait `2/3`, banner `2/1`,
+panorama `3/1`.
+
+Photos are the only clickable elements inside the story body — every one of them opens
+the lightbox. Cover and hero backgrounds are decorative and stay out of the lightbox
+sequence. Site navigation sits outside the story body and is not constrained by this.
+
+---
+
+## 14. Story Page Grid Rule
+
+- A row's column count never changes with viewport width. A row composed as four stays
+  four on a phone; the photos get smaller
+- Never use `auto-fit` / `auto-fill` for photo rows: those derive the column count from
+  available width without regard to how many photos the row holds, and will strand a
+  photo alone on a second line
+- If a row ever must be split, the new column count has to be a divisor of the photo
+  count — a row of four may become 2+2; a row of three or five may not be split at all
+- Media queries on story pages may change spacing, gutters and type — never column counts
+
+**Rationale:** column count is what carries visual weight. Collapsing every row to one
+column on mobile makes a five-up rhythm strip and a full-width statement photo read
+identically.
+
+**Consequence to accept:** on a phone, a five-up row leaves thumbnails only a few dozen
+pixels wide. That is intentional rhythm, not a bug to fix by collapsing the row.
