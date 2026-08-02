@@ -10,7 +10,10 @@
   align-items: baseline;
   justify-content: flex-start;
   padding: clamp(3.4rem, 9vh, 6rem) clamp(1.4rem, 7vw, 6rem) clamp(2.2rem, 6vh, 3.4rem);
-  background: var(--ground, #202020);
+  /* Transparent so the home page's line can run behind it and out of the bottom of
+     the page. The page background is the ground colour, so this looks the same as a
+     filled strip; the z-index above keeps the links themselves clear of the line. */
+  background: transparent;
   color: var(--silver-dim, rgba(217, 222, 226, 0.58));
   font-family: var(--font-display);
   font-size: var(--type-menu, 0.72rem);

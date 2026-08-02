@@ -50,7 +50,9 @@
   }
 
   html, body {
-    background-color: #000000;
+    /* The ground colour, so anything that lets the page show through — the footer
+       does, to keep the home line visible behind it — matches the stage above it. */
+    background-color: #202020;
     color: hsl(var(--foreground));
     font-family: var(--app-font-sans);
     -webkit-font-smoothing: antialiased;
