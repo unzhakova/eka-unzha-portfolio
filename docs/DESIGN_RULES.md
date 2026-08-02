@@ -94,11 +94,44 @@ Every project triangle uses exactly this text structure — no more, no less:
 
 Do not add location/date metadata unless we intentionally introduce a fourth text type.
 
+**What each of the three has to do.** The structure above is the shape; this is the
+brief. Every featured project gets a header written to it.
+
+| Part | Job |
+|---|---|
+| **Title** | A hook. Not a label for the shoot and not the client's name — the thing that makes someone want the rest. |
+| **Description** | What was shot: what, where, when, who. Only the facts that carry information. |
+| **Note** | The question the shoot puts. Does not have to be phrased as a question. |
+
+On the description: the test for every fact is whether removing it takes information
+away. "A music video production" earns its place — it says what kind of room this was
+and what everyone in it was there to do. "In a studio in Moscow in March" usually does
+not: it names coordinates without changing what the viewer understands. Date and place
+belong in the description only when the work depends on them — a named event, a
+specific season, somewhere the location is the subject. Otherwise cut them.
+
+On the note: it is the research question, the thing the series is testing, not a
+caption and not a mood line. It may land as a statement, a fragment, or an
+observation. What it may not be is decoration.
+
+**What a research question is.** A research question is the central question that an
+essay aims to answer. It defines what the writer is trying to understand, interpret,
+or explain and determines which sources, observations, and examples are relevant.
+
+The essay itself is the answer to the research question. Its thesis gives that answer
+in a concise form, while the body develops and supports it through analysis and
+evidence. The conclusion presents the final answer reached through the essay's
+argument.
+
+Read "essay" as "series". The photographs are the answer; the note is the question
+they answer. This is also the selection rule: the question decides which frames belong
+in the series and which, however good, do not.
+
 **Handwritten note style:**
 ```css
 color: rgba(120, 215, 216, 0.88);
 font-family: var(--font-note);
-font-size: clamp(0.72rem, 0.78vw, 0.86rem);
+font-size: clamp(0.845rem, 0.91vw, 0.985rem);
 font-weight: 400;
 line-height: 1.05;
 transform: rotate(-2deg);
