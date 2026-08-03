@@ -20,22 +20,23 @@ const featured = [
     description:
       "A documentary photography of a music video production, capturing the uncurated reality of a working crew.",
     note: "The boundary between the desire to be seen and the need to work unseen.",
-    image: "/placeholder-1.jpg",
+    image: "/photos/cclive/photo-09-img-0447.webp",
   },
   {
     slug: "second",
-    title: "The Edge",
-    description: "A study of peripheral scenes, hard light, and bodies held at a distance.",
-    note: "Silence, distance, and the pressure of light.",
-    image: "/placeholder-2.jpg",
-  },
-  {
-    slug: "third",
     title: "Immersive Observation",
     description:
       "Concert reportage of an indie music performance, documenting the environment from soundcheck through the live show.",
     note: "Is the photographer an invisible observer, or just a human in the room who gets involved?",
-    image: "/placeholder-1.jpg",
+    image: "/photos/obedve/img-0573.webp",
+  },
+  {
+    slug: "third",
+    title: "Fluid Distance",
+    description:
+      "Concert reportage of LANY in Moscow, March 2018 — a fan meet and greet, then the club show, shot the same day.",
+    note: "How do the boundaries and responsibilities shape the resulting images, who determines that relationship, and how quickly can it change?",
+    image: "/photos/lany031918/15-lany.webp",
   },
   {
     slug: "fourth",
@@ -366,13 +367,7 @@ export default function Home() {
     }
 
     function imageBounds(points: { x: number; y: number }[]) {
-      const bounds = pointBounds(points);
-      return {
-        x: bounds.x - 80,
-        y: bounds.y - 80,
-        width: bounds.width + 160,
-        height: bounds.height + 160,
-      };
+      return pointBounds(points);
     }
 
     function pointBounds(points: { x: number; y: number }[]) {
