@@ -72,6 +72,15 @@ export const stories: Story[] = [
     note: "It was time to face my fears.",
   },
   {
+    slug: "lany031918",
+    title: "Fluid Distance",
+    category: "music",
+    cover: "/photos/lany031918/15-lany.webp",
+    context:
+      "Concert reportage of LANY in Moscow, March 2018 — a fan meet and greet, then the club show, shot the same day.",
+    note: "How do the boundaries and responsibilities shape the resulting images, who determines that relationship, and how quickly can it change?",
+  },
+  {
     slug: "iowa",
     title: "Iowa",
     category: "music",

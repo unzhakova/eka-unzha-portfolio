@@ -9,6 +9,7 @@ import CclivePage from "@/pages/CclivePage";
 import ObedvePage from "@/pages/ObedvePage";
 import IowaPage from "@/pages/IowaPage";
 import VougalPage from "@/pages/VougalPage";
+import LanyPage from "@/pages/LanyPage";
 import NotFound from "@/pages/not-found";
 
 /** Client-side routing keeps the scroll position of the page you left, so a
@@ -35,6 +36,7 @@ function Router() {
         <Route path="/stories/obedve" component={ObedvePage} />
         <Route path="/stories/iowa" component={IowaPage} />
         <Route path="/stories/vougal" component={VougalPage} />
+        <Route path="/stories/lany031918" component={LanyPage} />
         {/* Categories claim the top level, so this has to stay last — it would
             otherwise swallow every single-segment path above it. */}
         <Route path="/:slug" component={Category} />

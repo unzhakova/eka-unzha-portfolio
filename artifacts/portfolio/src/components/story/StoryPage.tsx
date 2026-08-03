@@ -10,10 +10,15 @@ import "./story.css";
 export type Ratio = "landscape" | "portrait" | "banner" | "panorama";
 
 export type StoryBlock =
-  | { kind: "row"; cols: 2 | 3 | 4 | 5; ratio: Ratio; photos: string[] }
+  // Ratio is optional here, as it is on the single blocks: a row of photos that
+  // mixes orientations reads better at their own proportions than cropped to a
+  // shared one.
+  | { kind: "row"; cols: 2 | 3 | 4 | 5; ratio?: Ratio; photos: string[] }
   | { kind: "single"; size: "xs" | "sm" | "md" | "lg"; ratio?: Ratio; photo: string }
   | { kind: "full"; ratio?: Ratio; photo: string }
-  | { kind: "mixed"; photos: [string, string] }
+  | { kind: "masonry"; cols: 2 | 3 | 4; photos: string[] }
+  /** Set `reverse` when the wide photo leads and the tall one follows it. */
+  | { kind: "mixed"; reverse?: boolean; photos: [string, string] }
   | { kind: "aside"; photo: string; ratio?: Ratio; text: string[] }
   | {
       kind: "cover";
@@ -47,6 +52,7 @@ function collectPhotos(blocks: StoryBlock[]): string[] {
     switch (block.kind) {
       case "row":
       case "mixed":
+      case "masonry":
         return block.photos;
       case "single":
       case "full":
@@ -120,9 +126,24 @@ export default function StoryPage({
               </section>
             );
 
+          case "masonry":
+            return (
+              <section
+                key={i}
+                className={`story-masonry story-masonry--${
+                  { 2: "two", 3: "three", 4: "four" }[block.cols]
+                }`}
+              >
+                {block.photos.map((file) => photo(file))}
+              </section>
+            );
+
           case "mixed":
             return (
-              <section key={i} className="story-mixed">
+              <section
+                key={i}
+                className={block.reverse ? "story-mixed story-mixed--reverse" : "story-mixed"}
+              >
                 {block.photos.map((file) => photo(file))}
               </section>
             );

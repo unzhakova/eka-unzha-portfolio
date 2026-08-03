@@ -261,6 +261,45 @@
   aspect-ratio: 3 / 2;
 }
 
+/* The same pair the other way round: wide photo leading, tall one closing. */
+.story-mixed--reverse {
+  grid-template-columns: minmax(0, 780fr) minmax(0, 348fr);
+}
+
+.story-mixed--reverse img:first-child {
+  aspect-ratio: 3 / 2;
+}
+
+.story-mixed--reverse img:last-child {
+  align-self: stretch;
+  aspect-ratio: 2 / 3;
+}
+
+/* Masonry — same column mechanism as the About grid, story spacing --------- */
+
+.story-masonry {
+  column-gap: var(--story-gap);
+  margin: var(--story-section-gap) auto;
+  width: var(--story-grid);
+}
+
+.story-masonry--two {
+  column-count: 2;
+}
+
+.story-masonry--three {
+  column-count: 3;
+}
+
+.story-masonry--four {
+  column-count: 4;
+}
+
+.story-masonry img {
+  break-inside: avoid;
+  margin-bottom: var(--story-gap);
+}
+
 /* Photo with a copy column running alongside it -------------------------- */
 
 .story-aside {
@@ -336,8 +375,31 @@
     --story-side: 18px;
   }
 
+  /* The clamp floors above are desktop minimums; on a phone measure they are
+     what makes the page shout. Every step down is proportional to the others. */
+  .story-hero__title {
+    font-size: 2.4rem;
+  }
+
+  .story-hero__meta {
+    font-size: 0.875rem;
+  }
+
   .story-hero {
     min-height: 560px;
+  }
+
+  .story-copy p,
+  .story-cover__copy p {
+    font-size: 1rem;
+  }
+
+  .story-quote blockquote p {
+    font-size: 1.15rem;
+  }
+
+  .story-next__title {
+    font-size: 1.4rem;
   }
 
   .story-single--xs img,
