@@ -279,13 +279,7 @@ export default function Home() {
     }
 
     function imageBounds(points: { x: number; y: number }[]) {
-      const bounds = pointBounds(points);
-      return {
-        x: bounds.x - 80,
-        y: bounds.y - 80,
-        width: bounds.width + 160,
-        height: bounds.height + 160,
-      };
+      return pointBounds(points);
     }
 
     function pointBounds(points: { x: number; y: number }[]) {
@@ -662,15 +656,15 @@ export default function Home() {
       </section>
 
       <section className="series series--second" aria-label="Second featured series">
-        <h2>The Edge</h2>
-        <p className="series-description">A study of peripheral scenes, hard light, and bodies held at a distance.</p>
-        <p className="series-note">Silence, distance, and the pressure of light.</p>
-      </section>
-
-      <section className="series series--third" aria-label="Third featured series">
         <h2>Immersive Observation</h2>
         <p className="series-description">Concert reportage of an indie music performance, documenting the environment from soundcheck through the live show.</p>
         <p className="series-note">Is the photographer an invisible observer, or just a human in the room who gets involved?</p>
+      </section>
+
+      <section className="series series--third" aria-label="Third featured series">
+        <h2>Fluid Distance</h2>
+        <p className="series-description">Concert reportage of LANY in Moscow, March 2018 — a fan meet and greet, then the club show, shot the same day.</p>
+        <p className="series-note">How do the boundaries and responsibilities shape the resulting images, who determines that relationship, and how quickly can it change?</p>
       </section>
 
       <p className="folio">Index / selected sequence</p>
@@ -699,21 +693,21 @@ export default function Home() {
 
         <image
           id="cut-image"
-          href="/placeholder-1.jpg"
+          href="/photos/cclive/photo-09-img-0447.webp"
           preserveAspectRatio="xMidYMid slice"
           clipPath="url(#image-cut)"
           className="cut-image"
         />
         <image
           id="second-cut-image"
-          href="/placeholder-2.jpg"
+          href="/photos/obedve/img-0573.webp"
           preserveAspectRatio="xMidYMid slice"
           clipPath="url(#second-image-cut)"
           className="cut-image"
         />
         <image
           id="third-cut-image"
-          href="/placeholder-1.jpg"
+          href="/photos/lany031918/15-lany.webp"
           preserveAspectRatio="xMidYMid slice"
           clipPath="url(#third-image-cut)"
           className="cut-image"
