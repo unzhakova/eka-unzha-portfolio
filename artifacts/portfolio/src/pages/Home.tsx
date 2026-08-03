@@ -6,45 +6,72 @@ type Point = { x: number; y: number };
 
 type SeriesBlock = {
   element: HTMLElement | null;
-  xVar: string;
-  yVar: string;
   side: string;
   verticalAlign?: "below";
 };
+
+// The featured series, in the order the line meets them. Adding one here adds its
+// triangle, its wander and its text block — nothing else needs touching, except a
+// tilt and a wander shape below if the new entry is not the first.
+const featured = [
+  {
+    slug: "first",
+    title: "The Friction of Access",
+    description:
+      "A documentary photography of a music video production, capturing the uncurated reality of a working crew.",
+    note: "The boundary between the desire to be seen and the need to work unseen.",
+    image: "/placeholder-1.jpg",
+  },
+  {
+    slug: "second",
+    title: "The Edge",
+    description: "A study of peripheral scenes, hard light, and bodies held at a distance.",
+    note: "Silence, distance, and the pressure of light.",
+    image: "/placeholder-2.jpg",
+  },
+  {
+    slug: "third",
+    title: "Immersive Observation",
+    description:
+      "Concert reportage of an indie music performance, documenting the environment from soundcheck through the live show.",
+    note: "Is the photographer an invisible observer, or just a human in the room who gets involved?",
+    image: "/placeholder-1.jpg",
+  },
+  {
+    slug: "fourth",
+    title: "Runway Periphery",
+    description:
+      "Fashion week seen from the sides of the room, where the preparation outlasts the show itself.",
+    note: "Everything that happens before the first look leaves the door.",
+    image: "/placeholder-2.jpg",
+  },
+  {
+    slug: "fifth",
+    title: "Held Speed",
+    description:
+      "Motorsport documented in the pauses — the waiting, the checking, the moment before the noise.",
+    note: "The stillness that a fast thing is built out of.",
+    image: "/placeholder-1.jpg",
+  },
+];
 
 export default function Home() {
   useEffect(() => {
     const svg = document.querySelector(".drawing") as SVGSVGElement | null;
     const line = document.querySelector("#main-line") as SVGPathElement | null;
-    const cutImage = document.querySelector("#cut-image") as SVGImageElement | null;
-    const secondCutImage = document.querySelector("#second-cut-image") as SVGImageElement | null;
-    const cutPolygon = document.querySelector("#image-cut-polygon") as SVGPolygonElement | null;
-    const secondCutPolygon = document.querySelector("#second-image-cut-polygon") as SVGPolygonElement | null;
-    const thirdCutImage = document.querySelector("#third-cut-image") as SVGImageElement | null;
-    const thirdCutPolygon = document.querySelector("#third-image-cut-polygon") as SVGPolygonElement | null;
-    const seriesBlocks: SeriesBlock[] = [
-      {
-        element: document.querySelector(".series--first") as HTMLElement | null,
-        xVar: "--series-first-x",
-        yVar: "--series-first-y",
-        side: "after",
-        verticalAlign: "below",
-      },
-      {
-        element: document.querySelector(".series--second") as HTMLElement | null,
-        xVar: "--series-second-x",
-        yVar: "--series-second-y",
-        side: "before",
-        verticalAlign: "below",
-      },
-      {
-        element: document.querySelector(".series--third") as HTMLElement | null,
-        xVar: "--series-third-x",
-        yVar: "--series-third-y",
-        side: "after",
-        verticalAlign: "below",
-      },
-    ];
+    const cutImages = featured.map(
+      (_, index) => document.querySelector(`#cut-image-${index}`) as SVGImageElement | null
+    );
+    const cutPolygons = featured.map(
+      (_, index) => document.querySelector(`#cut-polygon-${index}`) as SVGPolygonElement | null
+    );
+    // Sides alternate because the tips do: a triangle pointing left leaves its room
+    // on the right, and the next one, pointing right, leaves it on the left.
+    const seriesBlocks: SeriesBlock[] = featured.map((entry, index) => ({
+      element: document.querySelector(`.series--${entry.slug}`) as HTMLElement | null,
+      side: index % 2 === 0 ? "after" : "before",
+      verticalAlign: "below",
+    }));
 
     const source = {
       p0: { x: 872.4, y: -160 },
@@ -70,26 +97,53 @@ export default function Home() {
     // Base-to-tip run as a share of the usable width. Large enough that a photo
     // reads as a photo rather than a sliver; the height cap below keeps it sane.
     const triangleSpanRatio = 0.78;
-    // Each lower triangle is turned by its own angle, so the two never line up on a
-    // shared axis. Without this both sit on a vertical base facing the centre and
-    // read as mirror images of one another.
-    const triangleTilt = { second: -22, third: 16 };
-    // Deliberately mismatched wander shapes: the two connectors between triangles
-    // must not rhyme with each other. Offsets are fractions of the scene width.
-    const gapWander = {
-      first: [
-        { t: 0.18, dx: -0.11, dy: 0.01 },
-        { t: 0.41, dx: 0.09, dy: -0.02 },
-        { t: 0.64, dx: -0.14, dy: 0.03 },
-        { t: 0.85, dx: 0.04, dy: 0.02 },
-      ],
-      second: [
-        { t: 0.15, dx: 0.12, dy: 0.02 },
-        { t: 0.37, dx: -0.06, dy: -0.01 },
-        { t: 0.59, dx: 0.15, dy: 0.04 },
-        { t: 0.81, dx: -0.10, dy: 0.01 },
-      ],
-    };
+    // One entry per triangle below the first, in order. The tip alternates sides so
+    // the line keeps crossing the page, and every triangle is turned by its own angle
+    // — otherwise they sit on a shared axis and read as copies of one another. Each
+    // gets its own wander too, so no two connectors rhyme. Wander offsets are
+    // fractions of the scene width, at a share `t` of the way across the gap.
+    const lowerSeries = [
+      {
+        facing: "right" as const,
+        tilt: -22,
+        wander: [
+          { t: 0.18, dx: -0.11, dy: 0.01 },
+          { t: 0.41, dx: 0.09, dy: -0.02 },
+          { t: 0.64, dx: -0.14, dy: 0.03 },
+          { t: 0.85, dx: 0.04, dy: 0.02 },
+        ],
+      },
+      {
+        facing: "left" as const,
+        tilt: 16,
+        wander: [
+          { t: 0.15, dx: 0.12, dy: 0.02 },
+          { t: 0.37, dx: -0.06, dy: -0.01 },
+          { t: 0.59, dx: 0.15, dy: 0.04 },
+          { t: 0.81, dx: -0.1, dy: 0.01 },
+        ],
+      },
+      {
+        facing: "right" as const,
+        tilt: -13,
+        wander: [
+          { t: 0.21, dx: -0.07, dy: 0.03 },
+          { t: 0.44, dx: 0.13, dy: -0.01 },
+          { t: 0.69, dx: -0.05, dy: 0.02 },
+          { t: 0.88, dx: 0.1, dy: 0.01 },
+        ],
+      },
+      {
+        facing: "left" as const,
+        tilt: 24,
+        wander: [
+          { t: 0.13, dx: 0.06, dy: 0.01 },
+          { t: 0.35, dx: -0.12, dy: 0.04 },
+          { t: 0.62, dx: 0.09, dy: -0.02 },
+          { t: 0.83, dx: -0.07, dy: 0.03 },
+        ],
+      },
+    ];
     const referenceViewport = { width: 786, height: 1536 };
     const sceneMaxWidth = 1280;
     const pointRanges = {
@@ -234,6 +288,39 @@ export default function Home() {
       return viewportWidth <= 820 ? 36 : 50;
     }
 
+    // Whatever sits below the stage — the site footer today.
+    function trailingHeight() {
+      const footer = document.querySelector("footer") as HTMLElement | null;
+      return footer ? footer.offsetHeight : 0;
+    }
+
+    // The last stretch of the line: one break, then straight out through the bottom
+    // edge of the page. Both segments are kept away from vertical so the exit reads as
+    // a continuation of the wandering rather than a ruled margin.
+    function closingTail(entry: Point, drawingHeight: number, viewportWidth: number) {
+      const activeWidth = sceneWidth(viewportWidth);
+      const offsetX = sceneOffset(viewportWidth);
+      const inset = triangleLeftInset(activeWidth);
+      // Past the last thing on the page, so the end itself is never on screen.
+      const bottom = drawingHeight + trailingHeight() + 60;
+      const drop = bottom - entry.y;
+      const corner = {
+        x: clamp(
+          entry.x - activeWidth * 0.17,
+          offsetX + inset,
+          offsetX + activeWidth - inset
+        ),
+        y: entry.y + drop * 0.42,
+      };
+      // Breaking back the other way is what makes it a corner rather than a bend.
+      const exit = {
+        x: clamp(corner.x + activeWidth * 0.11, offsetX + inset, offsetX + activeWidth - inset),
+        y: bottom,
+      };
+      return { corner, exit };
+    }
+
+
     function buildGeometry(
       viewportWidth: number,
       viewportHeight: number,
@@ -336,11 +423,12 @@ export default function Home() {
       return xs.length ? { min: Math.min(...xs), max: Math.max(...xs) } : null;
     }
 
+    // Returns the block's bottom edge, which is what the next triangle has to clear.
     function positionSeries(seriesBlock: SeriesBlock, points: Point[], viewportWidth: number) {
-      if (!seriesBlock.element) {
-        return;
-      }
       const bounds = pointBounds(points);
+      if (!seriesBlock.element) {
+        return bounds.y + bounds.height;
+      }
       const padding = safePadding(viewportWidth);
       const gap = seriesGap(viewportWidth);
       const elementWidth = seriesBlock.element.offsetWidth;
@@ -361,11 +449,10 @@ export default function Home() {
         { min: bounds.x, max: bounds.x + bounds.width };
       const naturalX =
         seriesBlock.side === "before" ? span.min - elementWidth - gap : span.max + gap;
-      document.documentElement.style.setProperty(
-        seriesBlock.xVar,
-        `${clamp(naturalX, minX, maxX)}px`
-      );
-      document.documentElement.style.setProperty(seriesBlock.yVar, `${y}px`);
+      seriesBlock.element.style.left = `${clamp(naturalX, minX, maxX)}px`;
+      seriesBlock.element.style.top = `${y}px`;
+      // Stacked blocks are anchored on their top edge, paired ones on their middle.
+      return stacked ? y + elementHeight : y + elementHeight / 2;
     }
 
     // The block if it stacks under its triangle at this width, otherwise null — it
@@ -385,19 +472,6 @@ export default function Home() {
         textHeight + stackedGap(viewportWidth) * 2,
         sceneWidth(viewportWidth) * 0.2
       );
-    }
-
-    function seriesBottom(seriesBlock: SeriesBlock, viewportWidth: number, fallback: number) {
-      if (!seriesBlock.element) {
-        return fallback;
-      }
-      const anchor = parseFloat(
-        document.documentElement.style.getPropertyValue(seriesBlock.yVar) || "0"
-      );
-      // A stacked block is anchored on its top edge, a paired one on its middle.
-      return stackedBlock(seriesBlock, viewportWidth)
-        ? anchor + seriesBlock.element.offsetHeight
-        : anchor + seriesBlock.element.offsetHeight / 2;
     }
 
     // An equilateral triangle, turned by `tilt` and then re-seated so it still
@@ -465,31 +539,26 @@ export default function Home() {
       const activeWidth = sceneWidth(viewportWidth);
       const offsetX = sceneOffset(viewportWidth);
       const inset = triangleLeftInset(activeWidth);
+      // The vertical offsets are a share of the scene width, so on a short gap one of
+      // them can outrun the gap itself and lift a point above the one before it. Hold
+      // each point inside the band and never above its predecessor: the wander lives
+      // in the sideways swing anyway, and the descent has to stay monotonic.
+      let floor = from.y;
       return shape.map((step) => {
         const base = mix(from, to, step.t);
-        return {
-          x: clamp(
-            base.x + step.dx * activeWidth,
-            offsetX + inset,
-            offsetX + activeWidth - inset
-          ),
-          y: base.y + step.dy * activeWidth,
+        const point = {
+          x: clamp(base.x + step.dx * activeWidth, offsetX + inset, offsetX + activeWidth - inset),
+          y: clamp(base.y + step.dy * activeWidth, floor, to.y),
         };
+        floor = point.y;
+        return point;
       });
     }
 
     function draw() {
-      if (
-        !svg ||
-        !line ||
-        !cutImage ||
-        !secondCutImage ||
-        !thirdCutImage ||
-        !cutPolygon ||
-        !secondCutPolygon ||
-        !thirdCutPolygon
-      )
+      if (!svg || !line) {
         return;
+      }
 
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
@@ -507,51 +576,44 @@ export default function Home() {
       const firstTriangleBounds = pointBounds(firstImagePoints);
       // Placed first because the wander band below starts under this block, not
       // merely under the triangle it sits beside.
-      positionSeries(seriesBlocks[0], firstImagePoints, viewportWidth);
+      let previousBlockBottom = positionSeries(seriesBlocks[0], firstImagePoints, viewportWidth);
 
       // Sized against the first triangle rather than the raw viewport: on a wide
-      // desktop a purely width-driven run turns these two into slabs that dwarf the
-      // shape they are supposed to rhyme with.
+      // desktop a purely width-driven run turns these into slabs that dwarf the shape
+      // they are supposed to rhyme with.
       const lowerRun = firstTriangleBounds.width * 1.12;
-      const secondGapTop = Math.max(
-        p4.y,
-        seriesBottom(seriesBlocks[0], viewportWidth, p4.y) + seriesGap(viewportWidth)
-      );
-      const second = tiltedTriangle(
-        Math.max(
-          secondGapTop + gapHeight(null, viewportWidth),
-          // Same floor as below the second triangle: the first block's text is never
-          // approached closer than one stacked gap.
-          seriesBottom(seriesBlocks[0], viewportWidth, 0) + stackedGap(viewportWidth)
-        ),
-        viewportWidth,
-        viewportHeight,
-        "right",
-        triangleTilt.second,
-        lowerRun
-      );
-      const secondExit = second.path[2];
-      const secondWander = wander(p4, second.path[0], gapWander.first, viewportWidth);
-      // Placed before the next triangle exists, so its measured bottom can act as a
-      // floor for where that triangle is allowed to start.
-      positionSeries(seriesBlocks[1], second.points, viewportWidth);
+      // `triangles` holds the vertices for the clips; `walks` holds the order the line
+      // travels them, which is tip-first and not the same thing.
+      const triangles = [firstImagePoints];
+      const walks: Point[][] = [];
+      const wanders: Point[][] = [];
+      let entry = p4;
 
-      const third = tiltedTriangle(
-        Math.max(
-          secondExit.y + gapHeight(stackedBlock(seriesBlocks[1], viewportWidth), viewportWidth),
-          // A hard floor under the text, independent of how the band above was sized:
-          // whatever else happens, the next triangle starts no closer than this.
-          seriesBottom(seriesBlocks[1], viewportWidth, 0) + stackedGap(viewportWidth)
-        ),
-        viewportWidth,
-        viewportHeight,
-        "left",
-        triangleTilt.third,
-        lowerRun
-      );
-      const thirdExit = third.path[2];
-      const thirdWander = wander(secondExit, third.path[0], gapWander.second, viewportWidth);
-      positionSeries(seriesBlocks[2], third.points, viewportWidth);
+      lowerSeries.forEach((descriptor, index) => {
+        const block = seriesBlocks[index + 1];
+        const bandTop = Math.max(entry.y, previousBlockBottom + seriesGap(viewportWidth));
+        const triangle = tiltedTriangle(
+          Math.max(
+            // Room for the wander itself, plus the text when it stacks in there.
+            bandTop + gapHeight(stackedBlock(seriesBlocks[index], viewportWidth), viewportWidth),
+            // A hard floor under the text, independent of how the band was sized:
+            // whatever else happens, the next triangle starts no closer than this.
+            previousBlockBottom + stackedGap(viewportWidth)
+          ),
+          viewportWidth,
+          viewportHeight,
+          descriptor.facing,
+          descriptor.tilt,
+          lowerRun
+        );
+        wanders.push(wander(entry, triangle.path[0], descriptor.wander, viewportWidth));
+        triangles.push(triangle.points);
+        walks.push(triangle.path);
+        entry = triangle.path[2];
+        // Placed before the next triangle exists, so its measured bottom can act as
+        // the floor for where that one is allowed to start.
+        previousBlockBottom = positionSeries(block, triangle.points, viewportWidth);
+      });
 
       // Triangle heights scale with width while baseHeight scales with height, so on
       // wide short viewports the last triangle outruns the canvas. Let the geometry
@@ -559,16 +621,16 @@ export default function Home() {
       // and the closing segment doubles back upwards.
       const drawingHeight = Math.max(
         baseHeight,
-        thirdExit.y + viewportHeight * 0.34,
+        entry.y + viewportHeight * 0.34,
         // When the last block stacks under the last triangle the canvas has to
         // outlast it, otherwise it spills past the stage and loses its background.
-        thirdExit.y + gapHeight(stackedBlock(seriesBlocks[2], viewportWidth), viewportWidth),
-        seriesBottom(seriesBlocks[2], viewportWidth, 0) + stackedGap(viewportWidth)
+        entry.y + gapHeight(stackedBlock(seriesBlocks[seriesBlocks.length - 1], viewportWidth), viewportWidth),
+        previousBlockBottom + stackedGap(viewportWidth)
       );
-      const thirdExitPoint = pointAtY(thirdExit, segments.p4p5.direction, drawingHeight + 90);
-      const firstImageBounds = imageBounds(firstImagePoints);
-      const secondImageBounds = imageBounds(second.points);
-      const thirdImageBounds = imageBounds(third.points);
+      // The tail leaves through the bottom of the page, not the bottom of the stage —
+      // the footer sits below the stage, and the line has to cross it to read as
+      // leaving rather than stopping. The footer is transparent for exactly this.
+      const closing = closingTail(entry, drawingHeight, viewportWidth);
 
       // Pinning the stage to the viewBox height keeps svg user units equal to page
       // pixels, so HTML anchored to line points needs no conversion.
@@ -577,41 +639,30 @@ export default function Home() {
       svg.setAttribute("width", String(viewportWidth));
       svg.setAttribute("height", String(drawingHeight));
       positionNav(p1, viewportWidth);
-      cutPolygon.setAttribute(
-        "points",
-        firstImagePoints.map((point) => `${point.x} ${point.y}`).join(" ")
-      );
-      cutImage.setAttribute("x", String(firstImageBounds.x));
-      cutImage.setAttribute("y", String(firstImageBounds.y));
-      cutImage.setAttribute("width", String(firstImageBounds.width));
-      cutImage.setAttribute("height", String(firstImageBounds.height));
-      secondCutPolygon.setAttribute(
-        "points",
-        second.points.map((point) => `${point.x} ${point.y}`).join(" ")
-      );
-      secondCutImage.setAttribute("x", String(secondImageBounds.x));
-      secondCutImage.setAttribute("y", String(secondImageBounds.y));
-      secondCutImage.setAttribute("width", String(secondImageBounds.width));
-      secondCutImage.setAttribute("height", String(secondImageBounds.height));
-      thirdCutPolygon.setAttribute(
-        "points",
-        third.points.map((point) => `${point.x} ${point.y}`).join(" ")
-      );
-      thirdCutImage.setAttribute("x", String(thirdImageBounds.x));
-      thirdCutImage.setAttribute("y", String(thirdImageBounds.y));
-      thirdCutImage.setAttribute("width", String(thirdImageBounds.width));
-      thirdCutImage.setAttribute("height", String(thirdImageBounds.height));
+      triangles.forEach((points, index) => {
+        const polygon = cutPolygons[index];
+        const image = cutImages[index];
+        if (!polygon || !image) {
+          return;
+        }
+        polygon.setAttribute("points", points.map((point) => `${point.x} ${point.y}`).join(" "));
+        const box = imageBounds(points);
+        image.setAttribute("x", String(box.x));
+        image.setAttribute("y", String(box.y));
+        image.setAttribute("width", String(box.width));
+        image.setAttribute("height", String(box.height));
+      });
+      // The first triangle is already traced by p2 -> p3 -> p4, so the walk below
+      // starts at the wander that leaves it.
       const path = [
         p0,
         p1,
         p2,
         p3,
         p4,
-        ...secondWander,
-        ...second.points,
-        ...thirdWander,
-        ...third.points,
-        thirdExitPoint,
+        ...wanders.flatMap((points, index) => [...points, ...walks[index]]),
+        closing.corner,
+        closing.exit,
       ];
       line.setAttribute(
         "d",
@@ -655,23 +706,17 @@ export default function Home() {
 
       <SiteNav className="nav" />
 
-      <section className="series series--first" aria-label="Featured series">
-        <h2>The Friction of&nbsp;Access</h2>
-        <p className="series-description">A documentary photography of a music video production, capturing the uncurated reality of a working crew.</p>
-        <p className="series-note">The boundary between the desire to be seen and the need to work unseen.</p>
-      </section>
-
-      <section className="series series--second" aria-label="Second featured series">
-        <h2>The Edge</h2>
-        <p className="series-description">A study of peripheral scenes, hard light, and bodies held at a distance.</p>
-        <p className="series-note">Silence, distance, and the pressure of light.</p>
-      </section>
-
-      <section className="series series--third" aria-label="Third featured series">
-        <h2>Immersive Observation</h2>
-        <p className="series-description">Concert reportage of an indie music performance, documenting the environment from soundcheck through the live show.</p>
-        <p className="series-note">Is the photographer an invisible observer, or just a human in the room who gets involved?</p>
-      </section>
+      {featured.map((entry) => (
+        <section
+          key={entry.slug}
+          className={`series series--${entry.slug}`}
+          aria-label={`${entry.title} — featured series`}
+        >
+          <h2>{entry.title}</h2>
+          <p className="series-description">{entry.description}</p>
+          <p className="series-note">{entry.note}</p>
+        </section>
+      ))}
 
       <p className="folio">Index / selected sequence</p>
 
@@ -686,39 +731,25 @@ export default function Home() {
             <stop offset="80%" stopColor="#7f878c" />
             <stop offset="100%" stopColor="#eef2f4" />
           </linearGradient>
-          <clipPath id="image-cut" clipPathUnits="userSpaceOnUse">
-            <polygon id="image-cut-polygon" />
-          </clipPath>
-          <clipPath id="second-image-cut" clipPathUnits="userSpaceOnUse">
-            <polygon id="second-image-cut-polygon" />
-          </clipPath>
-          <clipPath id="third-image-cut" clipPathUnits="userSpaceOnUse">
-            <polygon id="third-image-cut-polygon" />
-          </clipPath>
+          {featured.map((entry, index) => (
+            <clipPath key={entry.slug} id={`image-cut-${index}`} clipPathUnits="userSpaceOnUse">
+              <polygon id={`cut-polygon-${index}`} />
+            </clipPath>
+          ))}
         </defs>
 
-        <image
-          id="cut-image"
-          href="/placeholder-1.jpg"
-          preserveAspectRatio="xMidYMid slice"
-          clipPath="url(#image-cut)"
-          className="cut-image"
-        />
-        <image
-          id="second-cut-image"
-          href="/placeholder-2.jpg"
-          preserveAspectRatio="xMidYMid slice"
-          clipPath="url(#second-image-cut)"
-          className="cut-image"
-        />
-        <image
-          id="third-cut-image"
-          href="/placeholder-1.jpg"
-          preserveAspectRatio="xMidYMid slice"
-          clipPath="url(#third-image-cut)"
-          className="cut-image"
-        />
+        {featured.map((entry, index) => (
+          <image
+            key={entry.slug}
+            id={`cut-image-${index}`}
+            href={entry.image}
+            preserveAspectRatio="xMidYMid slice"
+            clipPath={`url(#image-cut-${index})`}
+            className="cut-image"
+          />
+        ))}
 
+        {/* Last, so the line paints over every crop it passes through. */}
         <path id="main-line" className="main-line" />
       </svg>
     </main>

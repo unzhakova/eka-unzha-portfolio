@@ -86,37 +86,46 @@
 }
 
 .series {
+  /* These two are only what the block looks like before the script measures the
+     geometry — from then on `top` and `left` are written straight onto the element,
+     one pair per block, which is what lets the number of blocks vary. */
+  top: 49vh;
   left: calc(var(--scene-offset) + min(56vw, 716.8px));
   /* One explicit column width for the whole block. Heading, description and note
      all wrap to it, so the three read as a single measure rather than three. */
   width: min(40vw, 512px);
+  transform: translateY(-50%);
 }
 
 .series--first {
   /* Heading is scaled to 10/12 of the shared scale; body text is not, so every
      series description reads at the same size. */
   --type-series-title: clamp(1.83rem, min(3.5vw, 2.8rem), 3.33rem);
-  top: var(--series-first-y, 49vh);
-  left: var(--series-first-x, calc(var(--scene-offset) + min(56vw, 716.8px)));
-  transform: translateY(-50%);
 }
 
 .series--first .series-note {
   font-size: clamp(0.72rem, 0.78vw, 0.84rem);
 }
 
+/* Pre-script placement only, staggered so the blocks do not pile up on the first
+   frame. Odd ones sit on the left of the scene, matching the side their triangle
+   leaves free. */
 .series--second {
-  top: var(--series-second-y, 118vh);
-  left: var(--series-second-x, calc(var(--scene-offset) + min(12vw, 153.6px)));
-  /* Paired beside its triangle here, so the anchor is the block's middle. */
-  transform: translateY(-50%);
+  top: 118vh;
+  left: calc(var(--scene-offset) + min(12vw, 153.6px));
 }
 
 .series--third {
-  top: var(--series-third-y, 190vh);
-  left: var(--series-third-x, calc(var(--scene-offset) + min(56vw, 716.8px)));
-  /* Paired beside its triangle here too, so the anchor is the block's middle. */
-  transform: translateY(-50%);
+  top: 190vh;
+}
+
+.series--fourth {
+  top: 262vh;
+  left: calc(var(--scene-offset) + min(12vw, 153.6px));
+}
+
+.series--fifth {
+  top: 334vh;
 }
 
 .series h2 {
@@ -222,26 +231,11 @@
      itself — 40vw would collapse it into a thin strip. The anchor is the block's
      top edge rather than its middle. */
   .series {
-    left: clamp(50vw, 56vw, 60vw);
+    left: 7vw;
     /* 40vw would collapse the block into a thin strip at phone widths, but the full
        column would stretch the description into one unreadable line. */
     width: 62vw;
     transform: none;
-  }
-
-  .series--first {
-    top: var(--series-first-y, 49vh);
-    left: var(--series-first-x, 7vw);
-  }
-
-  .series--second {
-    top: var(--series-second-y, 116vh);
-    left: var(--series-second-x, 7vw);
-  }
-
-  .series--third {
-    top: var(--series-third-y, 190vh);
-    left: var(--series-third-x, 7vw);
   }
 
   .folio {
@@ -264,20 +258,5 @@
   .series {
     left: 6vw;
     width: 76vw;
-  }
-
-  .series--first {
-    top: var(--series-first-y, 49vh);
-    left: var(--series-first-x, 6vw);
-  }
-
-  .series--second {
-    top: var(--series-second-y, 116vh);
-    left: var(--series-second-x, 6vw);
-  }
-
-  .series--third {
-    top: var(--series-third-y, 190vh);
-    left: var(--series-third-x, 6vw);
   }
 }
