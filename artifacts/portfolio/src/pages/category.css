@@ -105,9 +105,10 @@
   line-height: 1.28;
 }
 
+/* Same measure as the context above it, so the two paragraphs share an edge. */
 .category-tile__note {
   display: block;
-  max-width: 12.6rem;
+  max-width: 22rem;
   margin-top: 0.78rem;
   color: var(--note-cyan, rgba(120, 215, 216, 0.88));
   font-family: var(--font-note);
@@ -136,10 +137,6 @@
 @media (max-width: 820px) {
   .category-grid--many {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .category-tile__note {
-    max-width: 9.6rem;
   }
 }
 
