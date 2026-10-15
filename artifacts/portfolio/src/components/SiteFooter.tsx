@@ -19,6 +19,12 @@ export default function SiteFooter() {
       <span className="site-footer__rule" aria-hidden="true">
         —
       </span>
+      <Link href="/artist-statement" className="site-footer__item">
+        Artist Statement
+      </Link>
+      <span className="site-footer__rule" aria-hidden="true">
+        —
+      </span>
       <button type="button" className="site-footer__item" onClick={openMail}>
         Email
       </button>

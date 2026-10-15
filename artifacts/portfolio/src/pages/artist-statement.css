@@ -1,0 +1,126 @@
+.artist-statement {
+  --statement-side: clamp(1.4rem, 7vw, 6rem);
+  --statement-copy-width: 60ch;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--ground, #202020);
+  color: #fff;
+  font-family: var(--font-body);
+}
+
+.artist-statement__main {
+  padding: clamp(7rem, 18vh, 12rem) var(--statement-side) 0;
+}
+
+.artist-statement__title,
+.artist-statement__copy {
+  max-width: var(--statement-copy-width);
+}
+
+.artist-statement__title {
+  margin: 0 0 clamp(2.8rem, 6vw, 4.8rem);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+}
+
+.artist-statement__copy {
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 1.62;
+}
+
+.artist-statement__copy p {
+  margin: 0;
+}
+
+.artist-statement__copy p + p {
+  margin-top: 1.5em;
+}
+
+.artist-statement__lines span {
+  display: block;
+}
+
+.statement-photo-group {
+  margin: clamp(3.5rem, 8vw, 6.5rem) 0;
+  width: 100%;
+}
+
+.statement-photo-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(4px, 0.6vw, 10px);
+  width: 100%;
+}
+
+.statement-photo {
+  flex: 0 0 auto;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+.statement-photo img {
+  display: block;
+  width: auto;
+  height: var(--statement-photo-height, 220px);
+  max-width: none;
+  object-fit: contain;
+}
+
+.statement-photo:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 4px;
+}
+
+.artist-statement__copy--final {
+  padding-bottom: clamp(1rem, 4vw, 3rem);
+}
+
+@media (max-width: 820px) {
+  .artist-statement__main {
+    padding-top: clamp(6.5rem, 17vh, 9rem);
+  }
+
+  .artist-statement__title {
+    margin-bottom: 2.4rem;
+    font-size: 1.5rem;
+  }
+
+  .artist-statement__copy {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .statement-photo-group {
+    margin: 3.25rem 0 4rem;
+  }
+
+  .statement-photo-row {
+    display: block;
+    columns: 3;
+    column-gap: 8px;
+  }
+
+  .statement-photo {
+    break-inside: avoid;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .statement-photo img {
+    width: 100%;
+    height: auto;
+  }
+}
