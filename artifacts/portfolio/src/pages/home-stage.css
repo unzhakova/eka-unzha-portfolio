@@ -140,6 +140,11 @@
   text-transform: uppercase;
 }
 
+.series-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
 .series p:not(.series-meta):not(.series-note) {
   margin-top: 0.82rem;
   color: var(--muted);
@@ -201,6 +206,11 @@
 
 .cut-image {
   filter: grayscale(1) contrast(1.24) brightness(0.78);
+}
+
+.triangle-link {
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 .main-line {
