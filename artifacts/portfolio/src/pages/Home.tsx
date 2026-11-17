@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "wouter";
 import SiteNav from "@/components/nav/SiteNav";
 import "./home-stage.css";
 
@@ -721,9 +722,9 @@ export default function Home() {
         >
           <h2>
             {entry.href ? (
-              <a href={entry.href} className="series-title-link">
+              <Link href={entry.href} className="series-title-link">
                 {entry.title}
-              </a>
+              </Link>
             ) : (
               entry.title
             )}
@@ -765,9 +766,9 @@ export default function Home() {
           );
 
           return entry.href ? (
-            <a key={entry.slug} href={entry.href} className="triangle-link">
+            <Link key={entry.slug} href={entry.href} className="triangle-link">
               {image}
-            </a>
+            </Link>
           ) : (
             <g key={entry.slug}>{image}</g>
           );
