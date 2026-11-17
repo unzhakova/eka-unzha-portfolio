@@ -10,10 +10,19 @@ type SeriesBlock = {
   verticalAlign?: "below";
 };
 
+type FeaturedSeries = {
+  slug: string;
+  title: string;
+  description: string;
+  note: string;
+  image: string;
+  href?: string;
+};
+
 // The featured series, in the order the line meets them. Adding one here adds its
 // triangle, its wander and its text block — nothing else needs touching, except a
 // tilt and a wander shape below if the new entry is not the first.
-const featured = [
+const featured: FeaturedSeries[] = [
   {
     slug: "first",
     title: "The Friction of Access",
@@ -21,6 +30,7 @@ const featured = [
       "A documentary photography of a music video production, capturing the uncurated reality of a working crew.",
     note: "The boundary between the desire to be seen and the need to work unseen.",
     image: "/photos/cclive/photo-09-img-0447.webp",
+    href: "/stories/cclive",
   },
   {
     slug: "second",
@@ -29,6 +39,7 @@ const featured = [
       "Concert reportage of an indie music performance, documenting the environment from soundcheck through the live show.",
     note: "Is the photographer an invisible observer, or just a human in the room who gets involved?",
     image: "/photos/obedve/img-0573.webp",
+    href: "/stories/obedve",
   },
   {
     slug: "third",
@@ -37,6 +48,7 @@ const featured = [
       "Concert reportage of LANY in Moscow, March 2018 — a fan meet and greet, then the club show, shot the same day.",
     note: "How do the boundaries and responsibilities shape the resulting images, who determines that relationship, and how quickly can it change?",
     image: "/photos/lany031918/15-lany.webp",
+    href: "/stories/lany031918",
   },
   {
     slug: "fourth",
@@ -707,7 +719,15 @@ export default function Home() {
           className={`series series--${entry.slug}`}
           aria-label={`${entry.title} — featured series`}
         >
-          <h2>{entry.title}</h2>
+          <h2>
+            {entry.href ? (
+              <a href={entry.href} className="series-title-link">
+                {entry.title}
+              </a>
+            ) : (
+              entry.title
+            )}
+          </h2>
           <p className="series-description">{entry.description}</p>
           <p className="series-note">{entry.note}</p>
         </section>
@@ -733,16 +753,25 @@ export default function Home() {
           ))}
         </defs>
 
-        {featured.map((entry, index) => (
-          <image
-            key={entry.slug}
-            id={`cut-image-${index}`}
-            href={entry.image}
-            preserveAspectRatio="xMidYMid slice"
-            clipPath={`url(#image-cut-${index})`}
-            className="cut-image"
-          />
-        ))}
+        {featured.map((entry, index) => {
+          const image = (
+            <image
+              id={`cut-image-${index}`}
+              href={entry.image}
+              preserveAspectRatio="xMidYMid slice"
+              clipPath={`url(#image-cut-${index})`}
+              className="cut-image"
+            />
+          );
+
+          return entry.href ? (
+            <a key={entry.slug} href={entry.href} className="triangle-link">
+              {image}
+            </a>
+          ) : (
+            <g key={entry.slug}>{image}</g>
+          );
+        })}
 
         {/* Last, so the line paints over every crop it passes through. */}
         <path id="main-line" className="main-line" />
