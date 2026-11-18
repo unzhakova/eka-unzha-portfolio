@@ -242,6 +242,7 @@ to solve a one-off layout — reuse an existing one, or change the set deliberat
 |---|---|
 | `hero` | Full-screen opener: title, place and date, optional background photo |
 | `row` | 2–5 photos across, one aspect ratio for the row |
+| `strip` | Photos of mixed orientations across, each at its own proportions, all one height. Photos standing in one row are always the same height, so a set that mixes portrait and landscape goes in a strip, not a `row` |
 | `single` | One contained photo, four widths: `xs`, `sm`, `md`, `lg` |
 | `full` | One photo bleeding to both edges |
 | `mixed` | Portrait beside landscape, deliberately unequal columns |

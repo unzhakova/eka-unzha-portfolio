@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { Link, useRoute } from "wouter";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
@@ -17,6 +17,9 @@ export type StoryBlock =
   | { kind: "single"; size: "xs" | "sm" | "md" | "lg"; ratio?: Ratio; photo: string }
   | { kind: "full"; ratio?: Ratio; photo: string }
   | { kind: "masonry"; cols: 2 | 3 | 4; photos: string[] }
+  /** A row that mixes orientations: every photo keeps its own proportions and
+   *  they all come out the same height, together filling the row. */
+  | { kind: "strip"; photos: { file: string; ratio: Ratio }[] }
   /** Set `reverse` when the wide photo leads and the tall one follows it. */
   | { kind: "mixed"; reverse?: boolean; photos: [string, string] }
   | { kind: "aside"; photo: string; ratio?: Ratio; text: string[] }
@@ -45,6 +48,22 @@ function ratioClass(ratio?: Ratio) {
   return ratio ? `story-ratio-${ratio}` : "";
 }
 
+/** Width over height for each named ratio, as numbers the strip can divide by. */
+const ratioSides: Record<Ratio, [number, number]> = {
+  landscape: [3, 2],
+  portrait: [2, 3],
+  banner: [2, 1],
+  panorama: [3, 1],
+};
+
+/** Each photo in a strip grows in proportion to its width-to-height ratio from a
+ *  zero basis, so the row's width is shared out exactly and every photo ends up
+ *  the same height. */
+function stripStyle(ratio: Ratio): CSSProperties {
+  const [width, height] = ratioSides[ratio];
+  return { aspectRatio: `${width} / ${height}`, flexGrow: width / height };
+}
+
 /** Every clickable photo, in document order — the lightbox slide order.
  *  Cover backgrounds are decorative and stay out of it. */
 function collectPhotos(blocks: StoryBlock[]): string[] {
@@ -54,6 +73,8 @@ function collectPhotos(blocks: StoryBlock[]): string[] {
       case "mixed":
       case "masonry":
         return block.photos;
+      case "strip":
+        return block.photos.map((item) => item.file);
       case "single":
       case "full":
       case "aside":
@@ -84,13 +105,14 @@ export default function StoryPage({
   const photos = collectPhotos(blocks);
   const indexOf = (file: string) => photos.indexOf(file);
 
-  const photo = (file: string, key?: string | number) => (
+  const photo = (file: string, key?: string | number, style?: CSSProperties) => (
     <img
       key={key ?? file}
       className="story-photo"
       src={url(file)}
       alt=""
       loading="lazy"
+      style={style}
       onClick={() => setOpenAt(indexOf(file))}
     />
   );
@@ -135,6 +157,13 @@ export default function StoryPage({
                 }`}
               >
                 {block.photos.map((file) => photo(file))}
+              </section>
+            );
+
+          case "strip":
+            return (
+              <section key={i} className="story-strip">
+                {block.photos.map((item, j) => photo(item.file, j, stripStyle(item.ratio)))}
               </section>
             );
 

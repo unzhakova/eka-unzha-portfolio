@@ -115,6 +115,25 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
+/* Strip — a row that mixes orientations. Equal columns would make a portrait
+   taller than the landscapes beside it; here each photo's share of the width is
+   set by its own ratio (flex-grow and aspect-ratio come inline from the block),
+   so the whole row shares one height and nothing is cropped. Like a row, it
+   never reflows. */
+.story-strip {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--story-gap);
+  margin: var(--story-section-gap) auto;
+  width: var(--story-grid);
+}
+
+.story-strip img {
+  flex-basis: 0;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
 /* Single contained photo, three widths relative to the grid */
 
 .story-single {
