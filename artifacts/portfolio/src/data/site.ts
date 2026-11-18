@@ -90,6 +90,13 @@ export const stories: Story[] = [
     cover: "/photos/iowa/bg-00-img-4633-jpg.webp",
     context: "A December show, from the empty hall onward.",
   },
+  {
+    slug: "porsche-cup-brazil",
+    title: "Porsche Cup Brazil",
+    category: "motorsport",
+    cover: "/photos/porsche-cup-brazil/01-unz-6493.webp",
+    context: "One practice day in the garages of Porsche Cup Brazil, September 2026.",
+  },
 ];
 
 export function categoryBySlug(slug: string) {
