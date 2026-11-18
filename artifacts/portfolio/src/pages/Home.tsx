@@ -747,6 +747,26 @@ export default function Home() {
             <stop offset="80%" stopColor="#7f878c" />
             <stop offset="100%" stopColor="#eef2f4" />
           </linearGradient>
+          {/* The photo treatment, grayscale(1) contrast(1.24) brightness(0.78), written
+              out as the primitives those CSS shorthands stand for. It cannot be a CSS
+              filter: WebKit, which runs every browser on iOS, ignores CSS filter
+              functions on elements inside an SVG and left the photos in colour. */}
+          <filter id="cut-mono" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"
+            />
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="1.24" intercept="-0.12" />
+              <feFuncG type="linear" slope="1.24" intercept="-0.12" />
+              <feFuncB type="linear" slope="1.24" intercept="-0.12" />
+            </feComponentTransfer>
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="0.78" />
+              <feFuncG type="linear" slope="0.78" />
+              <feFuncB type="linear" slope="0.78" />
+            </feComponentTransfer>
+          </filter>
           {featured.map((entry, index) => (
             <clipPath key={entry.slug} id={`image-cut-${index}`} clipPathUnits="userSpaceOnUse">
               <polygon id={`cut-polygon-${index}`} />
@@ -761,6 +781,7 @@ export default function Home() {
               href={entry.image}
               preserveAspectRatio="xMidYMid slice"
               clipPath={`url(#image-cut-${index})`}
+              filter="url(#cut-mono)"
               className="cut-image"
             />
           );
